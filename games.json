@@ -284,8 +284,8 @@
     "clip": "clips/sweep-together.mp4",
     "color": "#4f9d3a",
     "bg": "#10141c",
-    "platform": "pc",
-    "controls": "キーボード＋マウス",
+    "platform": "both",
+    "controls": "キーボード＋マウス／タップ",
     "added": "2026-11-27",
     "fb_style": "both",
     "goal": "4人でワイワイ渡る、協力して遊べるマインスイーパー"
