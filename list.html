@@ -11,8 +11,8 @@
 <meta property="og:site_name" content="テストプレイ部">
 <meta property="og:title" content="作品一覧｜テストプレイ部">
 <meta property="og:description" content="学生のゲームを、5分でつまみ食い。遊んで、一言感想を送り合う場所。">
-<meta property="og:url" content="/list.html">
-<meta property="og:image" content="/og/site.png">
+<meta property="og:url" content="https://kei-tatezaki.github.io/testplay-bu/list.html">
+<meta property="og:image" content="https://kei-tatezaki.github.io/testplay-bu/og/site.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#F6F1E7">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.png">
@@ -83,7 +83,7 @@
 <div class="row"><a class="btn big" href="./?g=stack&amp;play=1">▶ 遊ぶ（1〜3分）</a></div>
 </div>
 </article>
-<article class="pick" data-slug="stars" hidden>
+<article class="pick" data-slug="stars">
 <div class="pick-ph"><a class="thumb" href="./?g=stars" aria-label="ほしひろいをショートで見る" data-clip="clips/stars.mp4"><img class="media shot" style="--tb:#07131f" src="shots/stars.png" alt="" loading="lazy"></a></div>
 <div class="pick-tx">
 <p class="pick-lb">きょうのおすすめ</p>
@@ -107,7 +107,7 @@
 <div class="row"><a class="btn big" href="./?g=memo&amp;play=1">▶ 遊ぶ（1〜3分）</a></div>
 </div>
 </article>
-<article class="pick" data-slug="houkago">
+<article class="pick" data-slug="houkago" hidden>
 <div class="pick-ph"><a class="thumb" href="./?g=houkago" aria-label="展示まであと3分をショートで見る" data-clip="clips/houkago.mp4"><img class="media shot" style="--tb:#2a1f1a" src="shots/houkago.png" alt="" loading="lazy"></a></div>
 <div class="pick-tx">
 <p class="pick-lb">きょうのおすすめ</p>
@@ -142,17 +142,29 @@
 <div class="pick-q"><b>作者が確かめたいこと</b><span>色の差が小さくなっていくのは、楽しかった？</span></div>
 <div class="row"><a class="btn big" href="./?g=odd&amp;play=1">▶ 遊ぶ（30秒）</a></div>
 </div>
+</article>
+<article class="pick" data-slug="sweep-together" hidden>
+<div class="pick-ph"><a class="thumb" href="./?g=sweep-together" aria-label="みんなでスイーパーをショートで見る"><img class="media shot" style="--tb:#10141c" src="shots/sweep-together.png" alt="" loading="lazy"></a></div>
+<div class="pick-tx">
+<p class="pick-lb">きょうのおすすめ</p>
+<h2 class="pick-t"><a href="games/sweep-together/">みんなでスイーパー</a></h2>
+<p class="pick-by"><span class="av-link" data-by="sweep-together" data-size="28" data-noname><span class="tpb-av" style="width:28px;height:28px;font-size:11px" aria-hidden="true">t</span></span><span><span class="by-link" data-by="sweep-together">tazarosu</span></span></p>
+<p class="pick-one">4人で地雷原を渡る協力マインスイーパー。命は1つ、寄ってくる羊に気をつけて！</p>
+<p class="pick-sub">パズル・協力 ・ PCのみ ・ 3〜5分</p>
+<div class="pick-q"><b>作者が確かめたいこと</b><span>もう1回遊びたいと思いましたか？</span></div>
+<div class="row"><a class="btn big" data-play="sweep-together" data-only="pc" href="https://sweep-together.netlify.app" target="_blank" rel="noopener">▶ 遊ぶ（3〜5分）</a></div>
+</div>
 </article></div>
 <div class="bside" id="bside" hidden>
 <aside class="bucho" id="bucho" aria-labelledby="buchoH" hidden><h2 id="buchoH" class="sh">部長のひとこと</h2><p class="bucho-t" id="buchoT"></p><p class="bucho-d" id="buchoD"></p></aside>
 <section class="recent" id="recent" aria-labelledby="recentH" hidden><h2 id="recentH" class="sh">最近とどいた感想</h2><ul class="recent-l" id="recentL"></ul></section>
 </div>
 </section>
-<div class="infobar" role="note"><div data-ms-band></div><p class="ib-r"><a class="ib-neta" href="./creators.html#neta">ネタ帳にもどうぞ</a><span>最初の1本は投稿無料</span><a href="./submit.html">応募する <span aria-hidden="true">→</span></a></p></div>
+<div class="infobar" role="note"><div data-ms-band></div></div>
 <button type="button" class="pclband" id="pclBand" aria-pressed="false" hidden></button>
 <div class="fbar"><button type="button" class="ftoggle" id="fToggle" aria-expanded="false" aria-controls="fwrap">絞り込む <span aria-hidden="true">▾</span></button><span class="fsum" id="fSum" aria-live="polite"></span></div>
 <div class="fwrap" id="fwrap">
-<div class="fgroup fg-g"><span class="flabel" id="lbG">ジャンル</span><nav class="filters" aria-labelledby="lbG"><button type="button" aria-pressed="true" data-g="">すべて</button><button type="button" aria-pressed="false" data-g="ランゲーム">ランゲーム</button><button type="button" aria-pressed="false" data-g="反射神経">反射神経</button><button type="button" aria-pressed="false" data-g="パズル">パズル</button><button type="button" aria-pressed="false" data-g="タイミング">タイミング</button><button type="button" aria-pressed="false" data-g="よけゲー">よけゲー</button><button type="button" aria-pressed="false" data-g="記憶">記憶</button><button type="button" aria-pressed="false" data-g="ノベル">ノベル</button><button type="button" aria-pressed="false" data-g="計算">計算</button><button type="button" aria-pressed="false" data-g="観察">観察</button></nav></div>
+<div class="fgroup fg-g"><span class="flabel" id="lbG">ジャンル</span><nav class="filters" aria-labelledby="lbG"><button type="button" aria-pressed="true" data-g="">すべて</button><button type="button" aria-pressed="false" data-g="ランゲーム">ランゲーム</button><button type="button" aria-pressed="false" data-g="反射神経">反射神経</button><button type="button" aria-pressed="false" data-g="パズル">パズル</button><button type="button" aria-pressed="false" data-g="タイミング">タイミング</button><button type="button" aria-pressed="false" data-g="よけゲー">よけゲー</button><button type="button" aria-pressed="false" data-g="記憶">記憶</button><button type="button" aria-pressed="false" data-g="ノベル">ノベル</button><button type="button" aria-pressed="false" data-g="計算">計算</button><button type="button" aria-pressed="false" data-g="観察">観察</button><button type="button" aria-pressed="false" data-g="パズル・協力">パズル・協力</button></nav></div>
 <button type="button" class="fol-chip" id="fFol" aria-pressed="false" hidden>フォロー中の作者</button>
 <button type="button" class="fol-chip" id="fFast" aria-pressed="false">スマホですぐ遊べる</button>
 <div class="fmore"><button type="button" id="fMore" aria-expanded="false" aria-controls="fpop" aria-haspopup="true">絞り込み <span class="fn" id="fN" aria-hidden="true"></span><span aria-hidden="true">▾</span></button>
@@ -164,8 +176,22 @@
 </div></div>
 </div>
 <div class="fchips" id="fChips" aria-live="polite"></div>
-<h2 class="sh sh-list">作品一覧 <small>9作品</small></h2>
+<h2 class="sh sh-list">作品一覧 <small>10作品</small></h2>
 <main id="list" class="grid">
+<article class="tile" data-added="2026-11-27" data-slug="sweep-together" data-genre="パズル・協力" data-min="long" data-check="楽しさ" data-plat="pc" data-fast="0">
+<a class="thumb" href="./?g=sweep-together" aria-label="みんなでスイーパーをショートで見る"><img class="media shot" style="--tb:#10141c" src="shots/sweep-together.png" alt="" loading="lazy"><span class="dur">3〜5分</span></a>
+<div class="meta2">
+<span class="av-link" data-by="sweep-together" data-size="36" data-noname><span class="tpb-av" style="width:36px;height:36px;font-size:15px" aria-hidden="true">t</span></span>
+<div class="meta">
+<a class="t" href="games/sweep-together/">みんなでスイーパー</a>
+<div class="by byl"><span class="by-link" data-by="sweep-together">tazarosu</span></div>
+<div class="by sub"><span style="white-space:nowrap">パズル・協力</span> ・ <span style="white-space:nowrap">PCのみ</span></div>
+
+<div class="by" data-stats="sweep-together"></div>
+</div>
+<button class="tpb-kebab" type="button" data-menu="sweep-together" aria-label="みんなでスイーパー のメニュー" aria-haspopup="menu">⋮</button>
+</div>
+</article>
 <article class="tile" data-added="2026-11-19" data-slug="odd" data-genre="観察" data-min="short" data-check="楽しさ" data-plat="both" data-fast="1">
 <a class="thumb" href="./?g=odd" aria-label="ひとつだけちがうをショートで見る" data-clip="clips/odd.mp4"><img class="media shot" style="--tb:#f6f3fb" src="shots/odd.png" alt="" loading="lazy"><span class="dur">30秒</span></a>
 <div class="meta2">
@@ -294,7 +320,7 @@
 </article>
 </main>
 <div class="empty eb" id="empty" hidden><img class="eb-img" src="assets/art/empty_board.webp" alt="" width="640" height="640" loading="lazy"><p class="eb-t">この条件の作品はありません。条件を外して、ほかの作品を見てみよう。</p><button type="button" class="btn" id="fReset" style="min-height:44px">条件をリセット</button></div>
-<footer><span>遊ぶのは登録なし。感想を書くときだけログイン</span><span>9作品</span><a href="./creators.html">作品を載せたい人へ</a><a href="./me.html">マイページ</a><a href="./privacy.html">集める情報と使い道</a><a href="./terms.html">利用規約</a><a href="./dev.html">開発者ページ</a></footer>
+<footer><span>遊ぶのは登録なし。感想を書くときだけログイン</span><span>10作品</span><a href="./creators.html">作品を載せたい人へ</a><a href="./me.html">マイページ</a><a href="./privacy.html">集める情報と使い道</a><a href="./terms.html">利用規約</a><a href="./dev.html">開発者ページ</a></footer>
 </div>
 <script>
 let F='',P='',G='',M='',FOL=false,FOLSET=null,FAST=false,PCL=null;
@@ -340,7 +366,7 @@ addEventListener('load',()=>{if(!(window.TPB&&TPB.follow))return;TPB.follow.mine
 <script src="assets/rank.js"></script>
 <script>
 (function(){
- const SB='https://jwrzqaxuvmdbroemenng.supabase.co',KEY='sb_publishable_eEHa90AqCPKyQuo7jjMasA_sGbpPh2u',PICKS=[{"slug": "jump", "title": "ワンタップ・ジャンプ", "genre": "ランゲーム", "check": "操作感", "added": "2026-11-19", "platform": "both", "play_kind": ""}, {"slug": "color", "title": "いろタッチ30", "genre": "反射神経", "check": "楽しさ", "added": "2026-11-19", "platform": "both", "play_kind": ""}, {"slug": "lights", "title": "ひかりけし", "genre": "パズル", "check": "チュートリアル", "added": "2026-11-19", "platform": "both", "play_kind": ""}, {"slug": "stack", "title": "つみきタワー", "genre": "タイミング", "check": "難しさ", "added": "2026-11-19", "platform": "both", "play_kind": ""}, {"slug": "stars", "title": "ほしひろい", "genre": "よけゲー", "check": "操作感", "added": "2026-11-19", "platform": "both", "play_kind": ""}, {"slug": "memo", "title": "おぼえてピカッ", "genre": "記憶", "check": "難しさ", "added": "2026-11-19", "platform": "both", "play_kind": ""}, {"slug": "houkago", "title": "展示まであと3分", "genre": "ノベル", "check": "楽しさ", "added": "2026-11-19", "platform": "both", "play_kind": ""}, {"slug": "calc", "title": "たしざんダッシュ", "genre": "計算", "check": "難しさ", "added": "2026-11-19", "platform": "both", "play_kind": ""}, {"slug": "odd", "title": "ひとつだけちがう", "genre": "観察", "check": "楽しさ", "added": "2026-11-19", "platform": "both", "play_kind": ""}];
+ const SB='https://jwrzqaxuvmdbroemenng.supabase.co',KEY='sb_publishable_eEHa90AqCPKyQuo7jjMasA_sGbpPh2u',PICKS=[{"slug": "jump", "title": "ワンタップ・ジャンプ", "genre": "ランゲーム", "check": "操作感", "added": "2026-11-19", "platform": "both", "play_kind": ""}, {"slug": "color", "title": "いろタッチ30", "genre": "反射神経", "check": "楽しさ", "added": "2026-11-19", "platform": "both", "play_kind": ""}, {"slug": "lights", "title": "ひかりけし", "genre": "パズル", "check": "チュートリアル", "added": "2026-11-19", "platform": "both", "play_kind": ""}, {"slug": "stack", "title": "つみきタワー", "genre": "タイミング", "check": "難しさ", "added": "2026-11-19", "platform": "both", "play_kind": ""}, {"slug": "stars", "title": "ほしひろい", "genre": "よけゲー", "check": "操作感", "added": "2026-11-19", "platform": "both", "play_kind": ""}, {"slug": "memo", "title": "おぼえてピカッ", "genre": "記憶", "check": "難しさ", "added": "2026-11-19", "platform": "both", "play_kind": ""}, {"slug": "houkago", "title": "展示まであと3分", "genre": "ノベル", "check": "楽しさ", "added": "2026-11-19", "platform": "both", "play_kind": ""}, {"slug": "calc", "title": "たしざんダッシュ", "genre": "計算", "check": "難しさ", "added": "2026-11-19", "platform": "both", "play_kind": ""}, {"slug": "odd", "title": "ひとつだけちがう", "genre": "観察", "check": "楽しさ", "added": "2026-11-19", "platform": "both", "play_kind": ""}, {"slug": "sweep-together", "title": "みんなでスイーパー", "genre": "パズル・協力", "check": "楽しさ", "added": "2026-11-27", "platform": "pc", "play_kind": ""}];
  const store={get(k,d){try{const v=JSON.parse(localStorage.getItem('tpb:'+k));return v==null?d:v}catch(e){return d}}};
  const DEVICE=(matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<820)?'sp':'pc';
  const canPlay=g=>g.platform==='both'||g.platform===DEVICE;

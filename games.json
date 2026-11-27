@@ -265,5 +265,29 @@
     "play": "play/odd/",
     "clip": "clips/odd.mp4",
     "size_mb": 0.02
+  },
+  {
+    "slug": "sweep-together",
+    "title": "みんなでスイーパー",
+    "author": "tazarosu",
+    "creator": "tazarosu",
+    "x": "",
+    "stage": "体験版",
+    "check": "楽しさ",
+    "genre": "パズル・協力",
+    "minutes": "3〜5分",
+    "oneliner": "4人で地雷原を渡る協力マインスイーパー。命は1つ、寄ってくる羊に気をつけて！",
+    "question": "もう1回遊びたいと思いましたか？",
+    "highlights": [],
+    "play": "https://sweep-together.netlify.app",
+    "youtube": "",
+    "clip": "",
+    "color": "#4f9d3a",
+    "bg": "#10141c",
+    "platform": "pc",
+    "controls": "キーボード＋マウス",
+    "added": "2026-11-27",
+    "fb_style": "both",
+    "goal": "4人でワイワイ渡る、協力して遊べるマインスイーパー"
   }
 ]
