@@ -262,7 +262,7 @@ def is_download(g):
 
 def embed_src(g):
     """サイトの中のプレイヤーで開く外部ゲームの iframe の src。なければ空"""
-    if is_download(g):
+    if is_download(g) or g.get("open") == "page":   # 作者のページに送る作品（025）は埋め込まない
         return ""
     if g.get("embed") and EMBED_RE.match(g["embed"]):
         return g["embed"]
@@ -593,6 +593,7 @@ h2.flow-h{margin:6px 0 -2px 0}
 .way,.need,.callout,.sub{border-radius:4px}
 /* 帯・お知らせ：付箋（テープ付き） */
 .notice,.lfbox,.lfhero{position:relative;background:var(--karashi-soft);border:0;border-radius:2px;transform:rotate(-.6deg);box-shadow:0 1px 0 rgba(42,36,30,.12),0 6px 12px rgba(60,40,20,.12);padding:14px 16px 10px;color:var(--ink)}
+.authorpage{margin:10px 0 0;font-size:14px;display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline}.authorpage a{font-weight:700;color:var(--shu-ink)}.authorpage small{color:var(--muted);font-size:12px}
 .notice::before,.lfbox::before,.lfhero::before{content:"";position:absolute;left:24px;top:-8px;width:56px;height:16px;background:rgba(215,226,241,.92);transform:rotate(-3deg);clip-path:polygon(0 0,100% 0,96% 25%,100% 50%,96% 75%,100% 100%,0 100%,4% 75%,0 50%,4% 25%);pointer-events:none}
 .notice b,.lfbox h2,.lfhero b{color:var(--ink)}
 .lfbox h2{font-family:var(--f-round)}
@@ -926,8 +927,23 @@ def play_btn(g, pre="../../", cls="btn big"):
     if embed_src(g):
         return f'<a class="{cls}"{pc} href="{pre}?g={e(g["slug"])}&amp;play=1">{label}</a>'
     if re.match(r"https?:", g.get("play", "")):
-        return f'<a class="{cls}" data-play="{e(g["slug"])}"{pc} href="{e(g["play"])}" target="_blank" rel="noopener">{label}</a>'
+        # 作者のページに新しいタブで送る（↗ で外に出ることがわかるように）
+        return f'<a class="{cls}" data-play="{e(g["slug"])}"{pc} href="{e(g["play"])}" target="_blank" rel="noopener" title="{e(page_host(g))} で開きます">{label} ↗</a>'
     return f'<a class="{cls}"{pc} href="{pre}?g={e(g["slug"])}&amp;play=1">{label}</a>'
+
+
+def page_host(g):
+    """作者のページのホスト名（tazarosu.itch.io など）"""
+    m = re.match(r"https://([^/?#:@]+)", g.get("play", ""))
+    return m.group(1) if m else ""
+
+
+def author_page_link(g):
+    """サイトの中で遊ぶ作品にも、作者のページ（itch.io など）へのリンクを出す。宣伝・フォロー・応援はそちらで"""
+    if is_download(g) or not embed_src(g) or not page_host(g):
+        return ""
+    return (f'<p class="authorpage">作者のページ：<a href="{e(g["play"])}" target="_blank" rel="noopener">{e(page_host(g))} ↗</a>'
+            f'<small>フォローや応援は、こちらから</small></p>')
 
 
 def discord_link(g, prefix=""):
@@ -1008,6 +1024,8 @@ def build():
         # そのゲームの中のスクリプトが、ログイン中の人の情報を読めてしまう。itch.io や自分の github.io に置いてもらう
         if str(g.get("play", "")).startswith("play/") and g.get("creator") != "unei":
             raise SystemExit(f"{g['slug']}: ほかの人のゲームは play/ に置けません。itch.io などの公開ページを play に書いてください")
+        if g.get("open") not in (None, "site", "page"):
+            raise SystemExit(f"{g['slug']}: open は site か page にしてください")
         if g.get("embed") and not EMBED_RE.match(g["embed"]):
             raise SystemExit(f"{g['slug']}: embed は https://itch.io/embed-upload/数字 の形にしてください")
         if is_download(g) and not g.get("platform"):
@@ -1036,7 +1054,7 @@ def build():
 <div class="meta2"><h1 style="flex:1">{e(g['title'])}</h1><button class="tpb-kebab" type="button" data-menu="{e(g['slug'])}" data-in-page aria-label="{e(g['title'])} のメニュー" aria-haspopup="menu">⋮</button></div>
 <div class="byrow">{by_html(g, '../../', 32, "by-chip")}{f' <a class="by" href="https://x.com/{e(g["x"].lstrip("@"))}">@{e(g["x"].lstrip("@"))}</a>' if g.get('x') else ''}</div>
 <p class="one">{e(g['oneliner'])}</p>
-<div class="row" id="actRow">{play_btn(g)}{discord_link(g, '../../')}<a class="btn ghost" href="../../?g={e(g['slug'])}">ショートで見る</a></div>
+<div class="row" id="actRow">{play_btn(g)}{discord_link(g, '../../')}<a class="btn ghost" href="../../?g={e(g['slug'])}">ショートで見る</a></div>{author_page_link(g)}
 {NEED_PLAY_HTML}
 <div class="chips">{chips_html(g)}</div>
 {f'<div><b>見どころ</b><ul class="hl">{hl}</ul></div>' if hl else ''}
@@ -1199,6 +1217,7 @@ addEventListener('load',()=>{{if(!(window.TPB&&TPB.follow))return;TPB.follow.min
 <ul class="checks why">
 <li><b>遊んでもらえる</b>：小さく遊べる版を出すだけで、同じ学生が遊んでくれます。</li>
 <li><b>感想がもらえる</b>：「もう一回遊びたい？」などの選ぶ質問と一言が、名前なしで届きます。</li>
+<li><b>自分のゲームを宣伝できる</b>：「遊ぶ」を押した人を、itch.io や unityroom などの<b>自分のページに送れます</b>。閲覧数・フォロー・ウィッシュリストにつながります（サイトの中で遊んでもらう形も選べます。そのときも作品ページに自分のページへのリンクが出ます）。</li>
 <li><b>数字が実績になる</b>：「面白いと思う」じゃなくて、「30人が遊んで、21人がもう一回やりたいと言った」と言えるようになります。ポートフォリオや企画書に、そのまま書けます。</li>
 </ul>
 <div class="lfhero"><b>最初の1本は投稿無料</b><span>はじめての応募は、ポイントなしで送れます。2本目からは30ポイント（感想を書くとたまります）。</span></div>

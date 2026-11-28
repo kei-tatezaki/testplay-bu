@@ -509,7 +509,7 @@ em.req{background:var(--paper-2);color:var(--ink);border-radius:3px}
 
 <div class="player" id="player" role="dialog" aria-modal="true" aria-labelledby="pTitle">
   <header><button type="button" id="pClose" aria-label="閉じる">✕ 閉じる</button><b id="pTitle"></b><button type="button" id="pFull" hidden>⛶ 全画面</button><button type="button" class="fb" id="pFb">感想</button></header>
-  <p class="pnote" id="pNote" hidden>うまく動かないときは → <a id="pNoteA" href="#" target="_blank" rel="noopener">公開ページで遊ぶ</a></p>
+  <p class="pnote" id="pNote" hidden>作者のページ → <a id="pNoteA" href="#" target="_blank" rel="noopener">公開ページ</a>（フォロー・応援はこちら。うまく動かないときも、こちらで遊べます）</p>
   <div class="pbody" id="pBody"></div>
 </div>
 
@@ -618,7 +618,7 @@ const PLATNAME = g => platOf(g)==='pc'?'PC':'スマホ';
 // ダウンロード型の印「ダウンロード・Windows・約2GB」
 const dlLabel = g => ['ダウンロード',g.os||'',g.size?(/^約/.test(g.size)?g.size:'約'+g.size):''].filter(Boolean).join('・');
 // 遊ぶボタンの文字（ダウンロード型は公開ページへ。サイト内で遊べるものは今までどおり）
-const playText = g => isDl(g)?'⬇ 公開ページへ（ダウンロード）':'▶ 遊ぶ';
+const playText = g => isDl(g)?'⬇ 公開ページへ（ダウンロード）':(!isLocal(g.play)&&!g.inpage?'▶ 遊ぶ ↗':'▶ 遊ぶ');   // ↗：作者のページに新しいタブで送る作品
 const playAria = g => canPlay(g)?(isDl(g)?g.title+' の公開ページへ（ダウンロード）':g.title+' を遊ぶ'):g.title+'（'+PLATNAME(g)+'用のゲームです）';
 const PLAT = {pc:'PCのみ', sp:'スマホのみ', both:'PC・スマホ'};
 // 並び順：この端末で遊べる作品が先 → まだ遊んでいない作品が先 → 新しい順（games.jsonの後ろほど新しい）
@@ -983,7 +983,7 @@ function openPlayer(g){
   // 外のサイトのゲームは、できることを絞った枠（sandbox）で開く。このサイトの自前のゲーム（play/…）は今までどおり
   const outer=!!g.inpage;
   if(outer){ fr.setAttribute('sandbox','allow-scripts allow-same-origin allow-pointer-lock allow-popups allow-forms'); fr.setAttribute('referrerpolicy','no-referrer-when-downgrade') }
-  const pn=$('pNote'); pn.hidden=!outer; if(outer) $('pNoteA').href=g.page||g.play;
+  const pn=$('pNote'); pn.hidden=!outer; if(outer){ const u=g.page||g.play; $('pNoteA').href=u; try{ $('pNoteA').textContent=new URL(u).host+' ↗' }catch(_){ $('pNoteA').textContent='公開ページ ↗' } }
   fr.addEventListener('load',()=>{
     fr.focus(); try{ fr.contentWindow.focus() }catch(_){}
     try{ fr.contentDocument.addEventListener('keydown',onPlayerKey) }catch(_){}  // 同じ出どころのゲームなら、ゲームの中でも Esc で閉じられる

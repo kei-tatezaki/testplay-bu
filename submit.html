@@ -82,7 +82,7 @@ const T=TPB, el=T.el, main=document.getElementById('main'); const _rc=main.repla
 const editSlug=new URLSearchParams(location.search).get('edit')||'';
 const ERR={too_many:'確認中の応募が5件あります。運営の確認が終わるまで待ってね',need_title:'作品名・URL・一言を入れてね',bad_url:'URLは https:// から始まるものにしてね',need_note:'直したいところを書いてね',
   banned_word:'使えない言葉が入っているみたい。言い方を変えてみてね',banned:'このアカウントからは応募できなくなっています。心当たりがない場合は運営に連絡してね',not_allowed:'この作品の作者として登録されていないみたい。運営に連絡してね',too_long:'1つの欄は400文字までにしてね',not_logged_in:'ログインが切れたみたい。もう一度ログインしてね',need_model_purpose:'用途と目的を書いてね',need_model_file:'モデルのファイルを選ぶか、見られるページのURLを入れてね',bad_model:'モデルの欄に、使えない値が入っているみたい。選びなおしてね',not_enough_points:'ポイントが足りません。感想の少ない作品に40字以上の感想を書くと、ポイントがたまります',
-  bad_size_mb:'容量の目安は、MBの数字だけで入れてね（例：25）',bad_fb_style:'ほしい感想の選びかたが合っていません。もう一度選んでね',bad_goal:'目指していることは60字までにしてね',bad_play_kind:'遊び方の選びかたが合っていません。もう一度選んでね',bad_embed:'itch.io の埋め込みコード（https://itch.io/embed-upload/数字 を含むもの）を貼りなおしてね。ダウンロード型には置けません',
+  bad_size_mb:'容量の目安は、MBの数字だけで入れてね（例：25）',bad_fb_style:'ほしい感想の選びかたが合っていません。もう一度選んでね',bad_goal:'目指していることは60字までにしてね',bad_play_kind:'遊び方の選びかたが合っていません。もう一度選んでね',bad_open_mode:'「どこで遊ばせる？」の選びかたが合っていません。もう一度選んでね',bad_embed:'itch.io の埋め込みコード（https://itch.io/embed-upload/数字 を含むもの）を貼りなおしてね。ダウンロード型には置けません',
   bad_download_url:'ダウンロード型のURLは、itch.io・Steam・BOOTH・GitHub の公開ページにしてね（exe や zip などのファイルへの直リンクは使えません）',bad_os:'対応OSを選びなおしてね',
   bad_media:'動画か画像の指定が合っていません。ファイルを選びなおしてね',media_missing:'動画か画像が見つかりませんでした。もう一度選んで送ってね'};
 const MAXV=52428800, MAXI=10485760, MAXSEC=60.5, VT=['video/mp4','video/webm','video/quicktime'], IT=['image/jpeg','image/png','image/webp'], EXT={'video/mp4':'mp4','video/webm':'webm','video/quicktime':'mov','image/jpeg':'jpg','image/png':'png','image/webp':'webp'};
@@ -207,9 +207,17 @@ function newForm(){
     el('p',{class:'pkfix'},'ファイルへの直リンク（exe・zip・GitHub の releases/download など）は使えません。ダウンロードボタンがある公開ページのURLを入れてね。'));
   const embedIn=el('textarea',{id:'embedCode',maxlength:1500,placeholder:'<iframe frameborder="0" src="https://itch.io/embed-upload/12345?color=333333" …></iframe>'});
   const embedMsg=el('p',{class:'pkok','aria-live':'polite'});
+  // どこで遊ばせる？（025）：サイトの中（埋め込み・GitHub Pages）か、作者のページ（itch.io・unityroom など）に送るか
+  const OPN=[['site','サイトの中で遊ばせる','テストプレイ部の中で、そのまま遊んでもらいます（itch.io の埋め込みコードか、GitHub Pages のURLのとき）。作品ページには、あなたのページへのリンクも出ます。'],
+             ['page','自分のページに送る','「遊ぶ」を押した人を、あなたのページ（itch.io・unityroom など）に新しいタブで送ります。閲覧数やフォロー、ウィッシュリストにつながるので、宣伝になります。']];
+  const opRadios=OPN.map(o=>el('label',{class:'mopt'},el('input',{type:'radio',name:'openmode',value:o[0],checked:o[0]==='site'}),el('span',null,o[1])));
+  const opDesc=el('p',{class:'hint',id:'opDesc','aria-live':'polite'},OPN[0][2]);
+  const embedLabel=el('label',null,el('span',null,'itch.io の埋め込みコード ',el('small',{style:'font-weight:400;color:var(--muted)'},'任意')),
+      el('small',{style:'display:block;margin:2px 0 6px;line-height:1.5;font-weight:400;color:var(--muted)'},'itch.io の「Distribute → Embed game」で出る埋め込みコード（https://itch.io/embed-upload/数字 を含む iframe）を貼ると、サイトの中で遊べます。コードのうち、URL だけを保存します。GitHub Pages（○○.github.io）のURLなら、貼らなくてもサイトの中で遊べます。'),embedIn);
   const brPanel=el('div',{class:'pkpanel',id:'brPanel'},
-    el('label',null,el('span',null,'itch.io の埋め込みコード ',el('small',{style:'font-weight:400;color:var(--muted)'},'任意')),
-      el('small',{style:'display:block;margin:2px 0 6px;line-height:1.5;font-weight:400;color:var(--muted)'},'itch.io の「Distribute → Embed game」で出る埋め込みコード（https://itch.io/embed-upload/数字 を含む iframe）を貼ると、サイトの中で遊べます。コードのうち、URL だけを保存します。GitHub Pages（○○.github.io）のURLなら、貼らなくてもサイトの中で遊べます。'),embedIn),embedMsg);
+    el('div',{role:'group','aria-labelledby':'opLg',style:'display:grid;gap:4px'},el('span',{id:'opLg',style:'font-weight:700;font-size:14px'},'「遊ぶ」を押した人を、どこで遊ばせる？'),el('div',{class:'mopts'},opRadios),opDesc),
+    embedLabel,embedMsg);
+  opRadios.forEach((l,i)=>l.querySelector('input').addEventListener('change',()=>{ opDesc.textContent=OPN[i][2]; const pg=OPN[i][0]==='page'; embedLabel.hidden=pg; embedMsg.hidden=pg }));
   function readEmbed(){ const t=embedIn.value.trim(); pk.embed=embedFrom(t); embedMsg.classList.toggle('bad',!!t&&!pk.embed);
     embedMsg.textContent=!t?'':pk.embed?'読み取れました：'+pk.embed:'https://itch.io/embed-upload/数字 を含むコードが見つかりません。貼りなおすか、空にしてね' }
   embedIn.addEventListener('input',readEmbed);
@@ -431,8 +439,11 @@ function newForm(){
       d.platform='pc'; d.os=osWin.checked&&osMac.checked?'Windows・Mac':osMac.checked?'Mac':'Windows';
       const sz=sizeIn.value.trim(); if(sz) d.size=sz;
     }else{
-      readEmbed(); if(embedIn.value.trim()&&!pk.embed){ T.fieldErr(form,embedIn,'https://itch.io/embed-upload/数字 を含む埋め込みコードを貼ってね。空にしてもOKです'); return }
-      if(pk.embed) d.embed_url=pk.embed;
+      const om=(form.querySelector('input[name=openmode]:checked')||{}).value||'site'; d.open_mode=om;
+      if(om==='site'){
+        readEmbed(); if(embedIn.value.trim()&&!pk.embed){ T.fieldErr(form,embedIn,'https://itch.io/embed-upload/数字 を含む埋め込みコードを貼ってね。空にしてもOKです'); return }
+        if(pk.embed) d.embed_url=pk.embed;
+      }
     }
     d.media_kind=media.kind; let upPath='';
     if(media.kind!=='auto'){
