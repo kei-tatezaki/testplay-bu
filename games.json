@@ -288,7 +288,8 @@
     "controls": "キーボード＋マウス／タップ",
     "added": "2026-11-27",
     "fb_style": "both",
-    "goal": "4人でワイワイ渡る、協力して遊べるマインスイーパー"
+    "goal": "4人でワイワイ渡る、協力して遊べるマインスイーパー",
+    "open": "page"
   },
   {
     "slug": "magnet-hunter",
@@ -308,7 +309,6 @@
       "磨くとピカピカになって高く売れる"
     ],
     "play": "https://tazarosu.itch.io/magnet-hunter",
-    "embed": "https://itch.io/embed-upload/20873783",
     "youtube": "",
     "clip": "clips/magnet-hunter.mp4",
     "color": "#3f8f86",
@@ -316,7 +316,8 @@
     "platform": "both",
     "controls": "WASD＋マウス／タッチ",
     "added": "2026-11-28",
-    "fb_style": "both"
+    "fb_style": "both",
+    "open": "page"
   },
   {
     "slug": "rust-deck",
