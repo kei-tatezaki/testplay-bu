@@ -216,7 +216,7 @@ dialog.mr::backdrop{background:rgba(42,36,30,.55)}
   </div>
 
   <div data-panel="subs" hidden>
-    <p class="muted" style="margin-top:0">サイトのフォームから届いた応募です。①URLを開いて遊ぶ → ②「games.json用」をコピーして games.json に足す（slug・色は直す）→ ③ビルドしてプッシュ → ④「作者」タブでこの人を作者にする → ⑤「載せた」を押す（直しの依頼は、直したら「直した」を押す）。</p>
+    <p class="muted" style="margin-top:0">サイトのフォームから届いた応募です。①URLを開いて遊ぶ → ②「games.json用」をコピーして games.json に足す（slug・色は直す）→ ③ビルドしてプッシュ → ④「作者」タブでこの人を作者にする → ⑤「載せた」を押す（アプデの報告は、作品ページを直したら「履歴にのせて『直した』にする」か「直した」を押す。変わった欄は「games.json の変更をコピー」で貼れます）。</p>
     <label style="display:inline-flex;align-items:center;gap:6px;margin-bottom:8px"><input type="checkbox" id="subOnlyNew"> 確認中だけ見る</label>
     <div id="subRows" style="display:grid;gap:10px"></div>
   </div>
@@ -639,13 +639,19 @@ async function fillMedia(){
   }
 }
 async function loadSubs(){ SUBS = await rpc('admin_submissions'); renderSubs() }
+// アプデの報告（026）：変わった欄と、games.json に入れる変更
+const UPD_KEYS = { oneliner: '一言', play_url: '遊べるURL', stage: 'どこまで', minutes: '遊ぶ時間' };
+function updFields(d){ return Object.keys(UPD_KEYS).filter(k => d[k]) }
+function updDiffHtml(s){ const d = s.data || {}, g = GAMES[s.game_slug] || {}; const ks = updFields(d); if (!ks.length) return '';
+  return '<div class="muted">' + ks.map(k => esc(UPD_KEYS[k]) + '：' + esc((k === 'play_url' ? g.play : g[k]) || '（なし）') + ' → <b>' + esc(d[k]) + '</b>').join('<br>') + '</div>' }
+function updJson(s){ const d = s.data || {}, o = {}; updFields(d).forEach(k => { o[k === 'play_url' ? 'play' : k] = d[k] }); return JSON.stringify(o, null, 2) }
 function renderSubs(){
   const n = SUBS.filter(s => s.status === 'new').length; $('subN').textContent = n ? '（' + n + '）' : ''; ovBadge();
   const onlyNew = $('subOnlyNew').checked;
   $('subRows').innerHTML = SUBS.filter(s => !onlyNew || s.status === 'new').map(s => { const d = s.data || {};
     const url = /^https:\/\//.test(d.play_url || '') ? `<a href="${esc(d.play_url)}" target="_blank" rel="noopener noreferrer">${esc(d.play_url)}</a>` : esc(d.play_url || '');
     const rows = s.kind === 'edit'
-      ? `<div><b>直しの依頼：${esc(GAMES[s.game_slug]?.title || s.game_slug)}</b></div><div class="free">${esc(d.note || '')}</div>`
+      ? `<div><b>アプデの報告：${esc(GAMES[s.game_slug]?.title || s.game_slug)}</b>${d.upd_version ? ' <span class="tag dev">' + esc(d.upd_version) + '</span>' : ''}${d.upd_public === 'no' ? ' <span class="muted">（履歴にはのせない希望）</span>' : ''}</div><div class="free">${esc(d.note || '')}</div>${updDiffHtml(s)}`
       : `<div><b>${esc(d.title || '')}</b> ${d.rating ? `<span class="tag ban">${esc(d.rating.toUpperCase())}</span>` : ''}</div><div>${url}</div><div>${esc(d.oneliner || '')}</div>
          ${d.type === 'model' ? modelHtml(s) : playKindHtml(d)}
          <div class="muted">${[({pc:'PCのみ',sp:'スマホのみ',both:'PC・スマホ'})[d.platform], d.minutes, d.genre, d.stage, d.check && '確かめたい：' + d.check, d.controls && '操作：' + d.controls].filter(Boolean).map(esc).join(' ・ ')}</div>
@@ -656,7 +662,7 @@ function renderSubs(){
         <span class="tag ${s.status === 'new' ? 'warn' : s.status === 'ng' ? 'ban' : 'dev'}">${stLabel(s)}</span></div>
       ${rows}
       ${s.admin_note ? `<div class="muted">運営メモ（本人に見えます）：${esc(s.admin_note)}</div>` : ''}
-      <div class="acts">${s.kind === 'new' && d.type !== 'model' ? `<button data-copy="${s.id}">games.json用をコピー</button>` : ''}
+      <div class="acts">${s.kind === 'new' && d.type !== 'model' ? `<button data-copy="${s.id}">games.json用をコピー</button>` : ''}${s.kind === 'edit' && updFields(d).length ? `<button data-ucopy="${s.id}">games.json の変更をコピー</button>` : ''}${s.kind === 'edit' && d.upd_public !== 'no' ? `<button data-upub="${s.id}">履歴にのせて「直した」にする</button>` : ''}
         <button data-sub="${s.id}" data-st="ok">${s.kind === 'edit' ? '直した' : '載せた'}</button><button data-sub="${s.id}" data-st="ng" class="danger">見送り</button>${s.status !== 'new' ? `<button data-sub="${s.id}" data-st="new">確認中に戻す</button>` : ''}</div></div>`;
   }).join('') || '<span class="muted">' + (onlyNew ? '確認中の応募はありません' : 'まだ応募はありません') + '</span>';
   fillMedia();
@@ -672,6 +678,13 @@ $('subRows').onclick = async (e) => {
     if (error) { toast('消せませんでした：' + error.message); md.disabled = false; return }
     toast('ファイルを消しました'); const box = md.closest('.smedia'); if (box) box.innerHTML = '<span class="muted">ファイルはありません（消したあと、または見つかりません）</span>'; return;
   }
+  const uc = e.target.closest('button[data-ucopy]'), up = e.target.closest('button[data-upub]');
+  if (uc) { const s = SUBS.find(x => x.id === uc.dataset.ucopy); try { await navigator.clipboard.writeText(updJson(s)); toast('コピーしました。games.json の「' + s.game_slug + '」に上書きして、ビルドしてプッシュしてください') } catch (err) { toast('コピーできませんでした') } return }
+  if (up) { const s = SUBS.find(x => x.id === up.dataset.upub), d = (s && s.data) || {};
+    const body = await ask('アップデート履歴にのせますか？', '作品ページの「アップデート履歴」に、下の文がのります（だれでも読めます）。直してからのせられます。のせると、この報告は「直した」になります。', true, d.note || '', '履歴にのせる文（400字まで）');
+    if (body === false || body === null || !String(body).trim()) return;
+    try { await rpc('admin_update_publish', { p_sid: s.id, p_body: String(body).trim(), p_version: d.upd_version || null }); toast('履歴にのせました') } catch (err) { toast('のせられませんでした：' + (err.message || err)) }
+    await loadSubs(); return }
   if (c) { const s = SUBS.find(x => x.id === c.dataset.copy); try { await navigator.clipboard.writeText(subJson(s)); toast('コピーしました。games.json に貼って、slug と色を直してください') } catch (err) { toast('コピーできませんでした') } }
   if (b) { const st = b.dataset.st, s0 = SUBS.find(x => x.id === b.dataset.sub);
     const note = st === 'new' ? '' : await ask(st === 'ok' ? (s0 && s0.kind === 'edit' ? '「直した」にしますか？' : '「載せた」にしますか？') : '「見送り」にしますか？', '下に書いた一言は、応募した本人のマイページに出ます。空でもOKです。' + (st === 'ng' && s0 && s0.kind === 'new' ? '見送りにすると、応募でつかったポイントは本人に返ります。' : ''), true, '', '本人に伝える一言（空でもOK・本人のマイページに出ます）');

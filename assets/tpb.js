@@ -204,7 +204,7 @@
     var own = el("div", { hidden: true },
       el("div", { class: "tpb-ms" }, "あなたの作品"),
       mi(li("chart"), "数字と感想を見る", { href: BASE + "dev.html?g=" + slug }),
-      mi(li("pen"), "直したいところを運営に送る", { href: BASE + "submit.html?edit=" + slug }));
+      mi(li("pen"), "アプデを報告する（直したいところ）", { href: BASE + "submit.html?edit=" + slug }));
     box.append(own);
     if (T.device === "sp" && T.platOf(g) !== "sp" && T.pcl) {
       var inList = T.pcl.has(slug);

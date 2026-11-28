@@ -155,17 +155,37 @@ async function send(kind,slug,data,btn,msg){
   return res||'ok';
 }
 function editForm(){
+  // アプデの報告（026）：何を変えたか＋変わった欄だけ。運営が確かめて作品ページを直し、「履歴に載せる」で作品ページのアップデート履歴に出す
   const g=T.game(editSlug);
   if(!g){ main.replaceChildren(el('p',{class:'empty'},'その作品は見つかりませんでした。')); return }
-  const note=el('textarea',{maxlength:400,placeholder:'例：遊べるURLが変わりました → https://…　／　一言を「…」に変えたい　／　感想をもとに◯◯を直したので「感想でアップデート」に載せてほしい',style:'min-height:140px'});
+  const note=el('textarea',{maxlength:400,placeholder:'例：感想で「2面が難しい」と言われたので、敵の数を減らしました／新しいステージを1つ足しました',style:'min-height:120px'});
+  const ver=el('input',{type:'text',maxlength:20,placeholder:'例：v1.2'});
+  const one=el('input',{type:'text',maxlength:80,placeholder:g.oneliner||''});
+  const url=el('input',{type:'url',maxlength:400,placeholder:g.play||'https://…'});
+  const sel=(opts,cur)=>el('select',null,el('option',{value:''},'変えない'),...opts.map(o=>el('option',{value:o},o+(o===cur?'（いま）':''))));
+  const stage=sel(['プロトタイプ','体験版','リリース済み'],g.stage), mins=sel(['30秒','1〜3分','3〜5分','5〜10分','10分以上'],g.minutes);
+  const pub=el('input',{type:'checkbox',checked:true});
   const msg=el('p',{class:'msg','aria-live':'polite'}), btn=el('button',{class:'btn',type:'submit'},'運営に送る');
+  const L2=(t,req,hint,input)=>el('label',null,el('span',null,t+' ',req?el('span',{class:'req'},'必須'):el('small',{style:'font-weight:400;color:var(--muted)'},'任意'),hint?el('small',{style:'display:block;font-weight:400;color:var(--muted)'},hint):null),input);
   const form=el('form',{class:'form card',style:'padding:16px',novalidate:true},
-    el('h1',{style:'font-size:20px;margin:0'},'直したいところを送る'),
-    el('p',{class:'muted',style:'margin:0;font-size:14px'},'「'+g.title+'」の作品ページで直したいところを書いてください。運営が確かめて直します。'),
-    el('label',null,el('span',null,'直したいところ ',el('span',{class:'req'},'必須')),note), msg, btn);
+    el('h1',{style:'font-size:20px;margin:0'},'アプデを報告する'),
+    el('p',{class:'muted',style:'margin:0;font-size:14px'},'「'+g.title+'」で変えたことを書いてください。運営が確かめて、作品ページを直します。ゲームそのものは、あなたのページ（itch.io など）で上げ直せば、そのまま最新版が遊ばれます。'),
+    L2('何を変えた？',true,'作品ページの「アップデート履歴」に、この文がのります（運営が少し整えることがあります）',note),
+    L2('バージョン',false,'',ver),
+    el('fieldset',{class:'mset'},el('legend',null,'作品ページで変えたいところ（変わったところだけ）'),
+      L2('一言',false,'何をするゲーム？',one), L2('遊べるURL',false,'URLが変わったときだけ',url),
+      el('div',{class:'two'},L2('どこまでできてる？',false,'',stage),L2('遊ぶ時間の目安',false,'',mins))),
+    el('label',{class:'mopt',style:'width:fit-content'},pub,el('span',null,'アップデート履歴にのせてほしい')),
+    el('p',{class:'muted',style:'margin:0;font-size:13px'},'動画や画像を変えたいときは、「何を変えた？」に書いてね。運営から Discord で声をかけます。'),
+    msg, btn);
   form.addEventListener('submit',async e=>{ e.preventDefault();
-    if(!note.value.trim()){ T.fieldErr(form,note,ERR.need_note); return }
-    if(await send('edit',editSlug,{note:note.value.trim()},btn,msg)) done('運営が確かめて、作品ページを直します。') });
+    if(!note.value.trim()){ T.fieldErr(form,note,'何を変えたかを書いてね'); return }
+    const d={note:note.value.trim(),upd_public:pub.checked?'yes':'no'};
+    if(ver.value.trim()) d.upd_version=ver.value.trim();
+    if(one.value.trim()) d.oneliner=one.value.trim();
+    if(url.value.trim()){ if(!/^https:\/\/\S+$/.test(url.value.trim())){ T.fieldErr(form,url,ERR.bad_url); return } d.play_url=url.value.trim() }
+    if(stage.value) d.stage=stage.value; if(mins.value) d.minutes=mins.value;
+    if(await send('edit',editSlug,d,btn,msg)) done('運営が確かめて、作品ページを直します。履歴にのったら、マイページの「自分の作品」でわかります。') });
   main.replaceChildren(form);
 }
 function newForm(){

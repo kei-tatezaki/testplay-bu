@@ -593,6 +593,7 @@ h2.flow-h{margin:6px 0 -2px 0}
 .way,.need,.callout,.sub{border-radius:4px}
 /* 帯・お知らせ：付箋（テープ付き） */
 .notice,.lfbox,.lfhero{position:relative;background:var(--karashi-soft);border:0;border-radius:2px;transform:rotate(-.6deg);box-shadow:0 1px 0 rgba(42,36,30,.12),0 6px 12px rgba(60,40,20,.12);padding:14px 16px 10px;color:var(--ink)}
+.updlog{margin-top:12px;border-top:1px dashed var(--line,#ddd);padding-top:10px}.updlog ol{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:8px}.updlog li{display:grid;gap:2px;font-size:14px}.updlog li b{font-size:12px;color:var(--muted)}
 .authorpage{margin:10px 0 0;font-size:14px;display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline}.authorpage a{font-weight:700;color:var(--shu-ink)}.authorpage small{color:var(--muted);font-size:12px}
 .notice::before,.lfbox::before,.lfhero::before{content:"";position:absolute;left:24px;top:-8px;width:56px;height:16px;background:rgba(215,226,241,.92);transform:rotate(-3deg);clip-path:polygon(0 0,100% 0,96% 25%,100% 50%,96% 75%,100% 100%,0 100%,4% 75%,0 50%,4% 25%);pointer-events:none}
 .notice b,.lfbox h2,.lfhero b{color:var(--ink)}
@@ -1062,6 +1063,7 @@ def build():
 {f'<div class="q"><b>作者が確かめたいこと</b>{e(g["question"])}</div>' if g.get('question') else ''}
 {ask_html(g)}
 {''.join(f'<div class="upd"><b>感想でアップデート（{e(u["date"])}）</b>{e(u["text"])}</div>' for u in g.get('updates', []))}
+<div id="updLog" class="updlog" hidden><b>アップデート履歴</b><ol></ol></div>
 </div>
 </article>
 <section class="card" id="fiCard" hidden><div class="body"><h2>第一印象（動画を見た人）</h2><p class="by">遊ぶ前に、ショートの動画を見て「遊んでみたい？」に答えた人の数です。感想とは別のものです。</p><div id="fiBox"></div></div></section>
@@ -1069,6 +1071,13 @@ def build():
 </main>
 <footer><a href="../../list.html">← 作品一覧に戻る</a><a href="../../privacy.html">集める情報と使い道</a><a href="../../terms.html">利用規約</a></footer>
 </div>
+<script>
+// アップデート履歴（026）：作者の報告を運営が「履歴にのせる」としたもの。新しい順
+(function(){{ const box=document.getElementById('updLog'); if(!box||!window.fetch) return;
+  fetch('{SB_URL}/rest/v1/rpc/game_updates_list',{{method:'POST',headers:{{apikey:'{SB_KEY}','Content-Type':'application/json'}},body:JSON.stringify({{p_slug:'{g['slug']}'}})}})
+   .then(r=>r.ok?r.json():[]).then(list=>{{ if(!Array.isArray(list)||!list.length) return; const ol=box.querySelector('ol');
+     list.forEach(u=>{{ const li=document.createElement('li'); const h=document.createElement('b'); h.textContent=u.date+(u.version?'　'+u.version:''); const p=document.createElement('span'); p.textContent=u.body; li.append(h,p); ol.append(li) }}); box.hidden=false }}).catch(()=>{{}}) }})();
+</script>
 <script>
 (function(){{
  // 遊んでいない人には「▶ 遊ぶ」が主ボタン。「感想を送る」は弱く見せ、押したらその場で「先に遊んでみてね」を出す
