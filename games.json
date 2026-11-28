@@ -317,5 +317,33 @@
     "controls": "WASD＋マウス／タッチ",
     "added": "2026-11-28",
     "fb_style": "both"
+  },
+  {
+    "slug": "rust-deck",
+    "title": "ラストデッキ",
+    "author": "tazarosu",
+    "creator": "tazarosu",
+    "x": "",
+    "stage": "体験版",
+    "check": "楽しさ",
+    "genre": "作業・シミュレーション",
+    "minutes": "5〜10分",
+    "oneliner": "港に来たサビだらけの船の甲板を、叩いて・削って・塗って新品にする作業ゲーム。",
+    "question": "サビがはがれる瞬間は気持ちよかった？",
+    "highlights": [
+      "押しっぱなしで作業。分厚いサビが割れて飛び、下から鋼がのぞく",
+      "ショップで道具を買って付け替え（ハンマー・グラインダー・ブラスト・スプレー）",
+      "船員を雇って任せられる。船は6隻×3色"
+    ],
+    "play": "https://tazarosu.itch.io/rust-deck",
+    "open": "page",
+    "youtube": "",
+    "clip": "clips/rust-deck.mp4",
+    "color": "#c25b2a",
+    "bg": "#10141c",
+    "platform": "both",
+    "controls": "WASD＋マウス／タッチ",
+    "added": "2026-11-29",
+    "fb_style": "both"
   }
 ]
