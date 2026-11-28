@@ -289,5 +289,33 @@
     "added": "2026-11-27",
     "fb_style": "both",
     "goal": "4人でワイワイ渡る、協力して遊べるマインスイーパー"
+  },
+  {
+    "slug": "magnet-hunter",
+    "title": "マグネット・ハンター",
+    "author": "tazarosu",
+    "creator": "tazarosu",
+    "x": "",
+    "stage": "体験版",
+    "check": "楽しさ",
+    "genre": "作業・コレクション",
+    "minutes": "5〜10分",
+    "oneliner": "運河に磁石を投げこんで、沈んだ鉄の物を引き上げる。磨いて売って、図鑑を全部うめよう。",
+    "question": "「ガツン」ときた瞬間は気持ちよかった？",
+    "highlights": [
+      "押しっぱなしで力をためて投げ、手前へ引きずる",
+      "空き缶から金庫まで、図鑑は15種類",
+      "磨くとピカピカになって高く売れる"
+    ],
+    "play": "https://tazarosu.itch.io/magnet-hunter",
+    "embed": "https://itch.io/embed-upload/20873783",
+    "youtube": "",
+    "clip": "clips/magnet-hunter.mp4",
+    "color": "#3f8f86",
+    "bg": "#10141c",
+    "platform": "both",
+    "controls": "WASD＋マウス／タッチ",
+    "added": "2026-11-28",
+    "fb_style": "both"
   }
 ]
