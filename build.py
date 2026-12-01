@@ -873,6 +873,35 @@ def inject_security_meta(path):
         path.write_text(s2, encoding="utf-8")
 
 
+# ---- 言語：英語の辞書（src/i18n_en.txt「日本語 ⇒ English」）から assets/i18n.js を作り、全ページの head に入れる
+def build_i18n():
+    d = {}
+    for line in (ROOT / "src/i18n_en.txt").read_text(encoding="utf-8").splitlines():
+        if " ⇒ " not in line:
+            continue
+        ja, en = line.split(" ⇒ ", 1)
+        d[ja.strip()] = en.strip()
+    core = (ROOT / "src/i18n_core.js").read_text(encoding="utf-8")
+    js = core.replace("__DICT__", json.dumps(d, ensure_ascii=False).replace("</", "<\\/"))
+    (ROOT / "assets/i18n.js").write_text(js, encoding="utf-8")
+
+
+def inject_i18n(path):
+    s = path.read_text(encoding="utf-8")
+    rel = path.relative_to(ROOT).as_posix()
+    if rel == "404.html":
+        src = BASE + "/assets/i18n.js"
+    elif rel.startswith("games/"):
+        src = "../../assets/i18n.js"
+    else:
+        src = "assets/i18n.js"
+    tag = f'<script src="{src}"></script>'
+    s = re.sub(r'\n<script src="[^"]*assets/i18n\.js"></script>', "", s)
+    s2 = re.sub(r'(<meta name="referrer"[^>]*>)', lambda m: m.group(1) + "\n" + tag, s, count=1)
+    if s2 != s or tag in s:
+        path.write_text(s2, encoding="utf-8")
+
+
 def page(title, desc, url, image, body, prefix):
     return f"""<!DOCTYPE html>
 <html lang="ja">
@@ -1621,9 +1650,12 @@ details.mini>summary{{cursor:pointer;min-height:44px;display:flex;align-items:ce
                   {"src": "assets/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]}, ensure_ascii=False, indent=2), encoding="utf-8")
     (ROOT / "offline.html").write_text(OFFLINE_HTML, encoding="utf-8")
     # 守り：すべてのページに「読み込んでよい場所」を入れる（自前のゲーム play/ は対象外）
+    build_i18n()
     for f in list(ROOT.glob("*.html")) + list(ROOT.glob("games/*/index.html")) + [ROOT / "feed_template.html", ROOT / "src/result.html"]:
         if f.exists() and '<meta charset="utf-8">' in f.read_text(encoding="utf-8"):
             inject_security_meta(f)
+            if f.name not in ("admin.html", "dev.html"):
+                inject_i18n(f)
     # service worker：中身（HTML・JS・CSS・マニフェスト）のハッシュをバージョンにする。変わったら古いキャッシュは全部消える
     h = hashlib.sha1()
     for f in sorted(list(ROOT.glob("*.html")) + list(ROOT.glob("games/*/index.html")) + list(ROOT.glob("assets/*.js")) + list(ROOT.glob("assets/*.css")) + [ROOT / "manifest.webmanifest", ROOT / "src/sw.js"]):
