@@ -1459,6 +1459,7 @@ details.mini>summary{{cursor:pointer;min-height:44px;display:flex;align-items:ce
 <h2>保存する場所</h2>
 <p>Supabase（東京のサーバー）に保存しています。サイトはGitHub Pagesで公開しています。データが消えたときに戻せるよう、データベースのバックアップを、パスワードで暗号化して30日間だけ保管します（GitHub の中。暗号を解く鍵は運営だけが持っています）。</p>
 <p>プロフィールの動画はYouTubeから読み込みます（押したときだけ）。</p>
+<p>新しいアカウント・作品の応募・通報・感想が届いたとき、運営あてのお知らせを、運営の Gmail（Google）に自動で送ります。メールに入るのは、名前・ID・作品名・感想の内容などで、メールアドレスは入れません。</p>
 <p>文字のデザイン（フォント）はGoogle Fontsから読み込みます。このとき、Googleにアクセス元の情報（IPアドレスなど）が送られます。</p>
 <h2>消してほしいとき</h2>
 <p>自分の感想やアカウントの情報を消してほしいときは、<a href="mailto:{CONTACT_MAIL}">メール</a>か<a href="{e(DISCORD_INVITE)}" target="_blank" rel="noopener">Discord</a>で運営に連絡してください（バックアップの中の分も、30日で消えます）。ブラウザに保存されたIDや記録は、ブラウザのサイトデータを消すと消えます。</p>
