@@ -3,7 +3,7 @@
   "short_name": "テストプレイ部",
   "lang": "ja",
   "dir": "ltr",
-  "description": "学生のゲームを、学生が遊ぶ部室。5分でつまみ食いして、感想を送れます。",
+  "description": "作る人どうしで、遊び合う部室。5分でつまみ食いして、感想を送れます。",
   "id": "./",
   "start_url": "./?source=pwa",
   "scope": "./",

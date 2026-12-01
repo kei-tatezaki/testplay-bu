@@ -210,9 +210,9 @@ def make_site_og(out):
     ink, muted, shu = (42, 36, 30), (107, 97, 88), (200, 64, 31)
     d.text((70, 165), "テストプレイ部", font=font(FONT_BOLD, 76), fill=ink)
     f2 = font(FONT_BOLD, 42)
-    d.text((70, 285), "学生のゲームを、", font=f2, fill=ink)
-    d.text((70, 340), "学生が遊ぶ部室。", font=f2, fill=ink)
-    w = d.textlength("学生のゲームを、", font=f2)
+    d.text((70, 285), "作る人どうしで、", font=f2, fill=ink)
+    d.text((70, 340), "遊び合う部室。", font=f2, fill=ink)
+    w = d.textlength("作る人どうしで、", font=f2)
     d.line([(70, 396), (70 + w * 0.5, 390), (70 + w, 396)], fill=shu, width=5, joint="curve")
     d.text((70, 450), "スワイプして、遊んで、ひとこと感想。", font=font(FONT_REG, 26), fill=muted)
     art = ROOT / "assets/art/clubroom.webp"
@@ -1046,9 +1046,9 @@ def build():
         (make_r18_og if is_r18(g) else make_og)(g, ROOT / f"og/{g['slug']}.png")
         hl = "".join(f"<li>{e(h)}</li>" for h in g.get("highlights", []))
         body = (AGE_GATE if is_r18(g) else "") + f"""<div class="wrap">
-<header class="bar"><a class="brand" href="../../"><img src="../../assets/icon-192.png" alt="" width="32" height="32">テストプレイ部</a><span class="brand-tag" aria-hidden="true">学生のゲームを、学生が遊ぶ部室</span><span class="bar-r"><a class="ghost-link" href="../../list.html">ほかの作品を見る</a><span data-me></span></span></header>
+<header class="bar"><a class="brand" href="../../"><img src="../../assets/icon-192.png" alt="" width="32" height="32">テストプレイ部</a><span class="brand-tag" aria-hidden="true">作る人どうしで、遊び合う部室</span><span class="bar-r"><a class="ghost-link" href="../../list.html">ほかの作品を見る</a><span data-me></span></span></header>
 <main class="gamepage">
-<p class="lead site-lead">学生のゲームを5分でつまみ食い。遊ぶのは登録なし</p>
+<p class="lead site-lead">みんなのゲームを5分でつまみ食い。遊ぶのは登録なし</p>
 <article class="card">
 {media_html(g, '../../')}
 <div class="body">
@@ -1136,7 +1136,7 @@ addEventListener('load',()=>{{ if(!window.TPB||!TPB.fi) return; TPB.fi.public('{
     pick_data = json.dumps([{"slug": g["slug"], "title": g["title"], "genre": g.get("genre", ""), "check": g.get("check", ""), "added": g.get("added", ""), "platform": g.get("platform") or ("pc" if g.get("play_kind") == "download" else "both"), "play_kind": g.get("play_kind", "")} for g in pickable], ensure_ascii=False)
     recruit = ('<p class="ib-r"><a class="ib-neta" href="./creators.html#neta">ネタ帳にもどうぞ</a><span>最初の1本は投稿無料</span><a href="./submit.html">応募する <span aria-hidden="true">→</span></a></p>' if all_sample(games) else "")
     body = f"""<div class="wrap wide">
-<header class="bar"><a class="brand" href="./"><img src="assets/icon-192.png" alt="" width="32" height="32">テストプレイ部</a><span class="brand-tag" aria-hidden="true">学生のゲームを、学生が遊ぶ部室</span><span class="bar-r"><a class="ghost-link hide-sm" href="./creators.html">作る人へ</a><a class="btn ghost" href="./">▶ ショート</a><span data-me></span></span></header>
+<header class="bar"><a class="brand" href="./"><img src="assets/icon-192.png" alt="" width="32" height="32">テストプレイ部</a><span class="brand-tag" aria-hidden="true">作る人どうしで、遊び合う部室</span><span class="bar-r"><a class="ghost-link hide-sm" href="./creators.html">作る人へ</a><a class="btn ghost" href="./">▶ ショート</a><span data-me></span></span></header>
 <h1 class="sr">テストプレイ部の作品一覧</h1>
 <section class="board" aria-label="部室の掲示板">
 <div class="pickcol">{picks}</div>
@@ -1210,21 +1210,21 @@ addEventListener('load',()=>{{if(!(window.TPB&&TPB.pcl&&TPB.device==='pc'))retur
 addEventListener('load',()=>{{if(!(window.TPB&&TPB.follow))return;TPB.follow.mine().then(rows=>{{if(!rows||!rows.length)return;FOLSET=new Set(rows.map(r=>r.game_slug));fFol.hidden=false}})}});
 </script>""" + LIST_JS.replace("__SB__", SB_URL).replace("__KEY__", SB_KEY).replace("__PICKS__", pick_data)
     (ROOT / "list.html").write_text(page("作品一覧｜テストプレイ部",
-                                         "学生のゲームを、5分でつまみ食い。遊んで、一言感想を送り合う場所。",
+                                         "みんなのゲームを、5分でつまみ食い。遊んで、一言感想を送り合う場所。",
                                          f"{BASE}/list.html", f"{BASE}/og/site.png", body, ""), encoding="utf-8")
 
     # 作る人へ（作品を載せたい人向けの案内ページ）
     sample = next((g for g in games if g.get("updates")), games[0] if games else None)
     sample_link = f'<a href="./games/{e(sample["slug"])}/">{e(sample["title"])}の作品ページ</a>' if sample else "作品ページ"
     creators = f"""<div class="wrap">
-<header class="bar"><a class="brand" href="./"><img src="assets/icon-192.png" alt="" width="32" height="32">テストプレイ部</a><span class="brand-tag" aria-hidden="true">学生のゲームを、学生が遊ぶ部室</span><span class="bar-r"><a class="btn ghost" href="./">▶ ショート</a><span data-me></span></span></header>
+<header class="bar"><a class="brand" href="./"><img src="assets/icon-192.png" alt="" width="32" height="32">テストプレイ部</a><span class="brand-tag" aria-hidden="true">作る人どうしで、遊び合う部室</span><span class="bar-r"><a class="btn ghost" href="./">▶ ショート</a><span data-me></span></span></header>
 <main class="cols rside"><div class="maincol">
 <section class="card hero-c"><div class="body">
 <figure class="ch-photo"><img src="assets/art/clubroom.webp" alt="コルクボードにゲームの写真が貼られた部室" width="1100" height="839" loading="lazy"></figure>
 <p class="eyebrow">作品を載せたい人へ{" ・ いまは運営のお試し作品だけ。最初の作品を募集中です" if all_sample(games) else ""}</p>
 <h1 data-headline><span class="hu-k">説明するより、</span><br>遊んでもらおう。</h1>
 <ul class="checks why">
-<li><b>遊んでもらえる</b>：小さく遊べる版を出すだけで、同じ学生が遊んでくれます。</li>
+<li><b>遊んでもらえる</b>：学生でも社会人でも、趣味でも。小さく遊べる版を出すだけで、ほかの作り手が遊んでくれます。</li>
 <li><b>感想がもらえる</b>：「もう一回遊びたい？」などの選ぶ質問と一言が、名前なしで届きます。</li>
 <li><b>自分のゲームを宣伝できる</b>：「遊ぶ」を押した人を、itch.io や unityroom などの<b>自分のページに送れます</b>。閲覧数・フォロー・ウィッシュリストにつながります（サイトの中で遊んでもらう形も選べます。そのときも作品ページに自分のページへのリンクが出ます）。</li>
 <li><b>数字が実績になる</b>：「面白いと思う」じゃなくて、「30人が遊んで、21人がもう一回やりたいと言った」と言えるようになります。ポートフォリオや企画書に、そのまま書けます。</li>
@@ -1259,7 +1259,7 @@ addEventListener('load',()=>{{if(!(window.TPB&&TPB.follow))return;TPB.follow.min
 <section class="card" id="neta"><div class="body">
 <h2>ネタ帳にもどうぞ</h2>
 <ul class="checks">
-<li>ほかの学生が、最初の30秒で何を見せているかが分かります</li>
+<li>ほかの作り手が、最初の30秒で何を見せているかが分かります</li>
 <li>詰まったら、ほかの人の1面を遊んでみてください。説明の入れ方や最初の10秒の作り方で、差がつきます</li>
 <li>感想を読むと、自分の作品に来そうな指摘が先に分かります</li>
 </ul>
@@ -1412,7 +1412,7 @@ details.mini>summary{{cursor:pointer;min-height:44px;display:flex;align-items:ce
 
     # プライバシーの説明
     privacy = f"""<div class="wrap">
-<header class="bar"><a class="brand" href="./"><img src="assets/icon-192.png" alt="" width="32" height="32">テストプレイ部</a><span class="brand-tag" aria-hidden="true">学生のゲームを、学生が遊ぶ部室</span><a class="btn ghost" href="./">▶ ショート</a></header>
+<header class="bar"><a class="brand" href="./"><img src="assets/icon-192.png" alt="" width="32" height="32">テストプレイ部</a><span class="brand-tag" aria-hidden="true">作る人どうしで、遊び合う部室</span><a class="btn ghost" href="./">▶ ショート</a></header>
 <main class="prose">
 <section class="card"><div class="body">
 <h1 style="font-size:24px;margin:0 0 8px">集める情報と使い道</h1>
@@ -1474,7 +1474,7 @@ details.mini>summary{{cursor:pointer;min-height:44px;display:flex;align-items:ce
                                             f"{BASE}/privacy.html", f"{BASE}/og/site.png", privacy, ""), encoding="utf-8")
 
     # ---- 利用規約 ----
-    head = '<header class="bar"><a class="brand" href="./"><img src="assets/icon-192.png" alt="" width="32" height="32">テストプレイ部</a><span class="brand-tag" aria-hidden="true">学生のゲームを、学生が遊ぶ部室</span><a class="btn ghost" href="./">▶ ショート</a></header>'
+    head = '<header class="bar"><a class="brand" href="./"><img src="assets/icon-192.png" alt="" width="32" height="32">テストプレイ部</a><span class="brand-tag" aria-hidden="true">作る人どうしで、遊び合う部室</span><a class="btn ghost" href="./">▶ ショート</a></header>'
     terms = f"""<div class="wrap">
 {head}
 <main class="prose">
@@ -1611,7 +1611,7 @@ details.mini>summary{{cursor:pointer;min-height:44px;display:flex;align-items:ce
     (ROOT / ".nojekyll").write_text("", encoding="utf-8")
     (ROOT / "manifest.webmanifest").write_text(json.dumps({
         "name": "テストプレイ部", "short_name": "テストプレイ部", "lang": "ja", "dir": "ltr",
-        "description": "学生のゲームを、学生が遊ぶ部室。5分でつまみ食いして、感想を送れます。",
+        "description": "作る人どうしで、遊び合う部室。5分でつまみ食いして、感想を送れます。",
         "id": "./", "start_url": "./?source=pwa", "scope": "./", "display": "standalone", "orientation": "portrait-primary",
         "background_color": "#F6F1E7", "theme_color": "#2A241E", "categories": ["games", "entertainment"],
         "icons": [{"src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},

@@ -427,7 +427,7 @@
         el("hr"),
         item("creators", BASE + "creators.html", "作品を載せたい人へ"), item("submit", BASE + "submit.html", "作品を応募する"),
         disc ? item("discord", disc, "Discordに参加する", true) : null),
-      el("div", { class: "sd-foot" }, el("img", { class: "sd-desk", src: BASE + "assets/art/desk.webp", alt: "", width: 140, height: 140, loading: "lazy" }), el("p", null, "学生のゲームを、", el("br"), "学生が遊ぶ部室。"), el("a", { href: BASE + "list.html#about" }, "運営について"), el("a", { href: BASE + "privacy.html" }, "集める情報と使い道"), el("a", { href: BASE + "terms.html" }, "利用規約"), el("a", { href: BASE + "security.html" }, "安全への取り組み")));
+      el("div", { class: "sd-foot" }, el("img", { class: "sd-desk", src: BASE + "assets/art/desk.webp", alt: "", width: 140, height: 140, loading: "lazy" }), el("p", null, "作る人どうしで、", el("br"), "遊び合う部室。"), el("a", { href: BASE + "list.html#about" }, "運営について"), el("a", { href: BASE + "privacy.html" }, "集める情報と使い道"), el("a", { href: BASE + "terms.html" }, "利用規約"), el("a", { href: BASE + "security.html" }, "安全への取り組み")));
     var first = b.firstElementChild; if (first && first.classList.contains("skip")) first.after(side); else b.prepend(side);
     // 右上の自分のアイコン：ページに置いていないときは、PCだけで出す（スマホの見た目は変えない）
     var hd = document.querySelector("header.bar");
