@@ -333,7 +333,7 @@ pt までです ⇒ pt max
 載るまでの流れ ⇒ How it gets listed
 送っています… ⇒ Sending…
 遊ばれた回数が ⇒ Plays
-遊び合う部室。 ⇒ a club where creators play each other’s games.
+遊び合う部室。 ⇒ creators play each other’s games.
 遊ぶ時間の目安 ⇒ Approx. play time
 遊んでみたい？ ⇒ Want to play?
 遊んでもらえる ⇒ Get players
@@ -380,13 +380,13 @@ pt 要ります。 ⇒ pt needed.
 マイページで見る ⇒ View on My Page
 メールでログイン ⇒ Log in with email
 モデルのファイル ⇒ Model file
-ログインすると、 ⇒ Log in to
+ログインすると、 ⇒ By logging in, you agree to the
 人から出します） ⇒ players)
 今日もらった分： ⇒ Earned today:
 何について書く？ ⇒ What to write about?
 何をするゲーム？ ⇒ What do you do in it?
 作った人を見る（ ⇒ See the creator (
-作る人どうしで、 ⇒ Creators playing
+作る人どうしで、 ⇒ A club where
 作品の一覧を見る ⇒ See all games
 作品を載せる → ⇒ List your game →
 作品ページを見る ⇒ View game page
@@ -560,7 +560,7 @@ VR（Quest など） ⇒ VR (Quest, etc.)
 ▶ 遊ぶ（{n}分以上） ⇒ ▶ Play ({n}+ min)
 いいねした作品を公開する ⇒ Show liked games publicly
 このリンクをコピーしてね ⇒ Copy this link
-に同意したことになります ⇒ you agree to these.
+に同意したことになります ⇒ .
 まだ感想を送っていません ⇒ You haven’t sent feedback yet
 ショートで遊んでみる → ⇒ Try Shorts →
 スマホで動くかわからない ⇒ Not sure it runs on phones
@@ -577,7 +577,7 @@ VR（Quest など） ⇒ VR (Quest, etc.)
 対応OSを選びなおしてね ⇒ Re-select supported OS
 応募を喜ぶ{n}人の部員 ⇒ {n} members cheering a submission
 感想がまだ届いていません ⇒ No feedback yet
-最初の{n}本は投稿無料 ⇒ First {n} submissions are free
+最初の{n}本は投稿無料 ⇒ Free for your first {n}
 最初の作品を募集中です。 ⇒ We’re looking for the first games.
 直したいところを書いてね ⇒ Describe what to change
 第一印象（動画を見た人） ⇒ First impressions (video viewers)

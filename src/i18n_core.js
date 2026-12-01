@@ -68,6 +68,7 @@
     var t = v.trim(); var r = tr(t); if (r == null) return;
     var lead = v.match(/^\s*/)[0], tail = v.match(/\s*$/)[0];
     n.nodeValue = lead + r + tail;
+    done.push(n);
   }
   function doAttrs(el) {
     for (var i = 0; i < ATTRS.length; i++) {
@@ -78,20 +79,32 @@
       var r2 = tr(el.value.trim()); if (r2 != null) el.value = r2;
     }
   }
+  var done = [];
+  // 日本語は語の間に空白がないので、英語にしたら隣の要素との間に空白を足す（全部置きかえたあとで見る）
+  function spacing() {
+    var L = done; done = [];
+    for (var i = 0; i < L.length; i++) {
+      var n = L[i], v = n.nodeValue || "";
+      var nx = n.nextSibling, pv = n.previousSibling;
+      if (!/\s$/.test(v) && nx && nx.nodeType === 1 && /[A-Za-z0-9,;:)’”]$/.test(v) && /^[A-Za-z0-9(“‘]/.test(nx.textContent || "")) v = v + " ";
+      if (!/^\s/.test(v) && pv && pv.nodeType === 1 && /^[A-Za-z0-9(“‘]/.test(v) && /[A-Za-z0-9)’”.,:;!?]$/.test(pv.textContent || "")) v = " " + v;
+      if (v !== n.nodeValue) n.nodeValue = v;
+    }
+  }
   function walk(root) {
     if (!root) return;
-    if (root.nodeType === 3) { if (root.parentNode && !skipEl(root.parentNode)) doText(root); return }
+    if (root.nodeType === 3) { if (root.parentNode && !skipEl(root.parentNode)) { doText(root); spacing() } return }
     if (root.nodeType !== 1 && root.nodeType !== 9 && root.nodeType !== 11) return;
     if (root.nodeType === 1) { if (skipEl(root)) return; doAttrs(root) }
     var tw = document.createTreeWalker(root, 5, {
       acceptNode: function (n) {
-        if (n.nodeType === 1) return (SKIP[n.tagName] || n.hasAttribute("data-noi18n") || n.isContentEditable) ? 2 : 3;
+        if (n.nodeType === 1) return (SKIP[n.tagName] || n.hasAttribute("data-noi18n") || n.isContentEditable) ? 2 : 1;
         return 1;
       }
     });
     var n, els = [], txt = [];
     while ((n = tw.nextNode())) (n.nodeType === 1 ? els : txt).push(n);
-    els.forEach(doAttrs); txt.forEach(doText);
+    els.forEach(doAttrs); txt.forEach(doText); spacing();
   }
 
   window.TPB_LANG = lang;
