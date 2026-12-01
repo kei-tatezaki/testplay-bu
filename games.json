@@ -346,5 +346,30 @@
     "controls": "WASD＋マウス／タッチ",
     "added": "2026-11-29",
     "fb_style": "both"
+  },
+  {
+    "slug": "secondbrain",
+    "title": "SecondBrain",
+    "author": "SecondBrain",
+    "creator": "secondbraingames",
+    "x": "",
+    "stage": "リリース済み",
+    "check": "楽しさ",
+    "genre": "RPG",
+    "minutes": "10分以上",
+    "oneliner": "ゲームボーイ風のドット絵と8bitの音楽で綴る、記憶をめぐる癒しのナラティブゲーム",
+    "question": "もし可能なら、自分の思い出をゲームのストーリーにしてみたいですか？",
+    "highlights": [],
+    "play": "https://evernotebot.itch.io/secondbrain",
+    "embed": "https://itch.io/embed-upload/20507117?color=691919",
+    "youtube": "",
+    "clip": "",
+    "color": "#4f7a4a",
+    "bg": "#10141c",
+    "platform": "both",
+    "controls": "",
+    "added": "2026-12-01",
+    "fb_style": "both",
+    "goal": "あの頃の自分を、もう一度ここで再現したいあなたへ"
   }
 ]
