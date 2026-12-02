@@ -194,9 +194,40 @@
     translator = await self.Translator.create({ sourceLanguage: "ja", targetLanguage: "en" });
     return translator;
   }
+  // スマホなど：サーバーの翻訳（ためてある訳 → DeepL）。使えなければ Google 翻訳の案内に切りかえる
+  var MT_URL = "https://jwrzqaxuvmdbroemenng.supabase.co/functions/v1/translate";
+  var MT_PK = "sb_publishable_eEHa90AqCPKyQuo7jjMasA_sGbpPh2u";
+  var srvDown = false;
+  async function srvTranslate(list) {
+    var r = await fetch(MT_URL, { method: "POST", headers: { "Content-Type": "application/json", "apikey": MT_PK }, body: JSON.stringify({ texts: list, target: "en" }) });
+    var j = await r.json().catch(function () { return {} });
+    if (j.quota || (j.error && j.error !== "too_fast")) srvDown = true;
+    return Array.isArray(j.out) ? j.out : [];
+  }
+  async function mtRunServer() {
+    while (leftAlive() && !srvDown) {
+      var batch = left.splice(0, 25);
+      var vals = batch.map(function (n) { return n.nodeValue });
+      var res = await srvTranslate(vals.map(function (v) { return (v || "").trim().slice(0, 1000) }));
+      var any = false;
+      batch.forEach(function (n, i) {
+        var o = res[i]; if (!o || n.nodeValue !== vals[i]) return;
+        any = true; orig.set(n, vals[i]);
+        n.nodeValue = vals[i].match(/^\s*/)[0] + o + vals[i].match(/\s*$/)[0];
+      });
+      if (!any) break;
+    }
+  }
   async function mtRun() {
     if (mtBusy || !leftAlive()) return;
     mtBusy = true; setPill("busy");
+    if (!hasTr) {
+      try { await mtRunServer() } catch (e) { srvDown = true }
+      mtBusy = false;
+      if (srvDown && leftAlive()) { mtOn = false; setPill("off"); pill.textContent = "🌐 Translate page (Google)" }
+      else setPill(orig.size ? "on" : "off");
+      return;
+    }
     try {
       var t = await ensureTranslator();
       while (leftAlive()) {
@@ -212,7 +243,7 @@
         }));
       }
       setPill("on");
-    } catch (e) { setPill("err"); mtOn = false }
+    } catch (e) { hasTr = false; mtBusy = false; return mtRun() }
     mtBusy = false;
   }
   function mtUndo() {
@@ -221,7 +252,7 @@
     setPill("off");
   }
   function onPill() {
-    if (!hasTr) {
+    if (!hasTr && srvDown) {
       window.open("https://translate.google.com/translate?sl=ja&tl=en&u=" + encodeURIComponent(location.href.split("#")[0]), "_blank", "noopener");
       return;
     }
@@ -232,9 +263,9 @@
   }
   function mtCheck() {
     if (!leftAlive()) { if (pill && pill.dataset.state !== "on") pill.hidden = true; return }
-    if (mtOn && hasTr) { mtRun(); return }
-    if (!pill || pill.dataset.state !== "on") setPill(hasTr ? "off" : "off");
-    if (!hasTr) pill.textContent = "🌐 Translate page (Google)";
+    if (mtOn && (hasTr || !srvDown)) { mtRun(); return }
+    if (!pill || pill.dataset.state !== "on") setPill("off");
+    if (!hasTr && srvDown) pill.textContent = "🌐 Translate page (Google)";
   }
   var mtT = 0;
   function mtSoon() { clearTimeout(mtT); mtT = setTimeout(mtCheck, 400) }
