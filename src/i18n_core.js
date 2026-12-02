@@ -65,7 +65,7 @@
   }
   function doText(n) {
     var v = n.nodeValue; if (!v || !JA.test(v)) return;
-    var t = v.trim(); var r = tr(t); if (r == null) return;
+    var t = v.trim(); var r = tr(t); if (r == null) { left.push(n); return }
     var lead = v.match(/^\s*/)[0], tail = v.match(/\s*$/)[0];
     n.nodeValue = lead + r + tail;
     done.push(n);
@@ -79,7 +79,7 @@
       var r2 = tr(el.value.trim()); if (r2 != null) el.value = r2;
     }
   }
-  var done = [];
+  var done = [], left = [];
   // 日本語は語の間に空白がないので、英語にしたら隣の要素との間に空白を足す（全部置きかえたあとで見る）
   function spacing() {
     var L = done; done = [];
@@ -126,9 +126,12 @@
     else if (feedMe) { b.className = "tpb-lang in dark"; feedMe.parentNode.insertBefore(b, feedMe) }
     else { b.className = "tpb-lang"; document.body.appendChild(b) }
   }
-  var css = ".tpb-lang{position:fixed;top:calc(8px + env(safe-area-inset-top));right:8px;z-index:9000;font:600 12px/1 system-ui,sans-serif;padding:6px 9px;border-radius:999px;border:1px solid rgba(0,0,0,.18);background:rgba(255,253,248,.92);color:#2A241E;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.15)}" +
+  var css = ".tpb-lang{all:initial;box-sizing:border-box;position:fixed;top:calc(8px + env(safe-area-inset-top));right:8px;z-index:9000;font:600 12px/1 system-ui,sans-serif;padding:6px 9px;border-radius:999px;border:1px solid rgba(0,0,0,.18);background:rgba(255,253,248,.92);color:#2A241E;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.15)}" +
     ".tpb-lang.in{position:static;box-shadow:none;margin:0 6px 0 0;flex:none;align-self:center}" +
     ".tpb-lang.dark{background:rgba(0,0,0,.35);color:#fff;border-color:rgba(255,255,255,.35);font-size:11px;padding:5px 7px}" +
+    ".tpb-mt{all:initial;box-sizing:border-box;height:auto;width:auto;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));z-index:9000;font:600 13px/1 system-ui,sans-serif;padding:9px 14px;border-radius:999px;border:1px solid rgba(0,0,0,.2);background:#2A241E;color:#FFFDF8;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25)}" +
+    ".tpb-mt.feed{bottom:auto!important;top:calc(64px + env(safe-area-inset-top));font-size:12px;padding:7px 12px;background:rgba(0,0,0,.55);border-color:rgba(255,255,255,.3)}" +
+    ".tpb-mt[data-state=busy]{opacity:.8;cursor:progress}.tpb-mt[data-state=err]{opacity:.6;cursor:default}" +
     "html.tpb-wait body{visibility:hidden}";
   var st = document.createElement("style"); st.textContent = css;
   (document.head || document.documentElement).appendChild(st);
@@ -156,7 +159,7 @@
   function flush() {
     sched = false; var q = queue; queue = [];
     for (var i = 0; i < q.length; i++) walk(q[i]);
-    doTitle();
+    doTitle(); mtSoon();
   }
   var mo = new MutationObserver(function (list) {
     for (var i = 0; i < list.length; i++) {
@@ -167,6 +170,75 @@
     }
     if (!sched && queue.length) { sched = true; (window.queueMicrotask || setTimeout)(flush) }
   });
+  // ---- 人が書いた文（感想・作品説明など）の翻訳：Chrome に入っている翻訳（Translator API）だけを使う ----
+  // 辞書で訳せずに残った日本語を、押したら（2回目からは自動で）端末の中で英訳する。原文に戻すこともできる。
+  // Translator API が無いブラウザ（スマホ・Safari など）は、Google 翻訳でページを開く案内にする。
+  var MT_KEY = "tpb_mt", mtOn = false, mtBusy = false, translator = null, orig = new Map(), pill = null;
+  try { mtOn = localStorage.getItem(MT_KEY) === "1" } catch (e) {}
+  var hasTr = typeof self !== "undefined" && "Translator" in self;
+  function leftAlive() { left = left.filter(function (n) { return n.isConnected && JA.test(n.nodeValue || "") && !orig.has(n) }); return left.length }
+  function setPill(state) {
+    if (!pill) {
+      pill = document.createElement("button"); pill.type = "button"; pill.id = "tpbMt"; pill.setAttribute("data-noi18n", "");
+      pill.className = "tpb-mt" + (document.querySelector(".ftabs") ? " feed" : ""); pill.onclick = onPill; document.body.appendChild(pill);
+    }
+    pill.dataset.state = state;
+    pill.textContent = state === "busy" ? "Translating…" : state === "on" ? "Show original" : state === "err" ? "Translation unavailable" : "🌐 Translate posts";
+    pill.title = state === "on" ? "Translated on your device by Chrome" : "Translate Japanese posts and feedback into English";
+    pill.hidden = false;
+  }
+  async function ensureTranslator() {
+    if (translator) return translator;
+    var a = await self.Translator.availability({ sourceLanguage: "ja", targetLanguage: "en" });
+    if (a === "unavailable") throw new Error("unavailable");
+    translator = await self.Translator.create({ sourceLanguage: "ja", targetLanguage: "en" });
+    return translator;
+  }
+  async function mtRun() {
+    if (mtBusy || !leftAlive()) return;
+    mtBusy = true; setPill("busy");
+    try {
+      var t = await ensureTranslator();
+      while (leftAlive()) {
+        var batch = left.splice(0, 40);
+        await Promise.all(batch.map(async function (n) {
+          var v = n.nodeValue; if (!v || !JA.test(v) || orig.has(n)) return;
+          try {
+            var out = await t.translate(v.trim());
+            if (n.nodeValue !== v) return;
+            orig.set(n, v);
+            n.nodeValue = v.match(/^\s*/)[0] + out + v.match(/\s*$/)[0];
+          } catch (e) {}
+        }));
+      }
+      setPill("on");
+    } catch (e) { setPill("err"); mtOn = false }
+    mtBusy = false;
+  }
+  function mtUndo() {
+    orig.forEach(function (v, n) { if (n.isConnected) n.nodeValue = v });
+    orig.clear(); mtOn = false; try { localStorage.setItem(MT_KEY, "0") } catch (e) {}
+    setPill("off");
+  }
+  function onPill() {
+    if (!hasTr) {
+      window.open("https://translate.google.com/translate?sl=ja&tl=en&u=" + encodeURIComponent(location.href.split("#")[0]), "_blank", "noopener");
+      return;
+    }
+    if (pill.dataset.state === "on") return mtUndo();
+    if (pill.dataset.state === "err") return;
+    mtOn = true; try { localStorage.setItem(MT_KEY, "1") } catch (e) {}
+    mtRun();
+  }
+  function mtCheck() {
+    if (!leftAlive()) { if (pill && pill.dataset.state !== "on") pill.hidden = true; return }
+    if (mtOn && hasTr) { mtRun(); return }
+    if (!pill || pill.dataset.state !== "on") setPill(hasTr ? "off" : "off");
+    if (!hasTr) pill.textContent = "🌐 Translate page (Google)";
+  }
+  var mtT = 0;
+  function mtSoon() { clearTimeout(mtT); mtT = setTimeout(mtCheck, 400) }
+
   // 英語にしていないページ（規約など）は、上に案内を出す
   function jaOnlyNote() {
     if (!/(privacy|terms|security)\.html$/.test(location.pathname)) return;
@@ -180,7 +252,7 @@
     document.body.insertBefore(d, document.body.firstChild);
   }
   function start() {
-    walk(document.body); doTitle(); addSwitch(); jaOnlyNote(); show();
+    walk(document.body); doTitle(); addSwitch(); jaOnlyNote(); show(); mtSoon();
     mo.observe(document.documentElement, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTRS });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
