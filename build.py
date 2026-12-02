@@ -895,8 +895,9 @@ def inject_i18n(path):
         src = "../../assets/i18n.js"
     else:
         src = "assets/i18n.js"
-    tag = f'<script src="{src}"></script>'
-    s = re.sub(r'\n<script src="[^"]*assets/i18n\.js"></script>', "", s)
+    ver = hashlib.sha1((ROOT / "assets/i18n.js").read_bytes()).hexdigest()[:8]
+    tag = f'<script src="{src}?v={ver}"></script>'
+    s = re.sub(r'\n<script src="[^"]*assets/i18n\.js(\?v=[0-9a-f]+)?"></script>', "", s)
     s2 = re.sub(r'(<meta name="referrer"[^>]*>)', lambda m: m.group(1) + "\n" + tag, s, count=1)
     if s2 != s or tag in s:
         path.write_text(s2, encoding="utf-8")

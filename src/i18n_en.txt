@@ -1317,3 +1317,5 @@ WASD＋マウス／タッチ ⇒ WASD + mouse / touch
 前に開いた「{x}」、遊べた？ ⇒ Did “{x}” (opened earlier) work?
 「{x}」どうだった？ ⇒ How was “{x}”?
 「{x}」に感想を書いた ⇒ Wrote feedback on “{x}”
+マイページ（{x}） ⇒ My Page ({x})
+マイページ({x}) ⇒ My Page ({x})
