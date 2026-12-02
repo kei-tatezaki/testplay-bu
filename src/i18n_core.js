@@ -122,16 +122,16 @@
     b.onclick = function () { window.tpbSetLang(lang === "en" ? "ja" : "en") };
     var slot = document.querySelector("[data-lang-slot]") || document.querySelector("header.bar .bar-r") || document.querySelector("header.bar");
     var feedMe = document.querySelector(".top [data-me]");
-    if (slot) { b.className = "tpb-lang in"; slot.insertBefore(b, slot.firstChild) }
-    else if (feedMe) { b.className = "tpb-lang in dark"; feedMe.parentNode.insertBefore(b, feedMe) }
-    else { b.className = "tpb-lang"; document.body.appendChild(b) }
+    if (slot) { b.className = "i18n-lang i18n-in"; slot.insertBefore(b, slot.firstChild) }
+    else if (feedMe) { b.className = "i18n-lang i18n-in i18n-dark"; feedMe.parentNode.insertBefore(b, feedMe) }
+    else { b.className = "i18n-lang"; document.body.appendChild(b) }
   }
-  var css = ".tpb-lang{all:initial;box-sizing:border-box;position:fixed;top:calc(8px + env(safe-area-inset-top));right:8px;z-index:9000;font:600 12px/1 system-ui,sans-serif;padding:6px 9px;border-radius:999px;border:1px solid rgba(0,0,0,.18);background:rgba(255,253,248,.92);color:#2A241E;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.15)}" +
-    ".tpb-lang.in{position:static;box-shadow:none;margin:0 6px 0 0;flex:none;align-self:center}" +
-    ".tpb-lang.dark{background:rgba(0,0,0,.35);color:#fff;border-color:rgba(255,255,255,.35);font-size:11px;padding:5px 7px}" +
-    ".tpb-mt{all:initial;box-sizing:border-box;height:auto;width:auto;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));z-index:9000;font:600 13px/1 system-ui,sans-serif;padding:9px 14px;border-radius:999px;border:1px solid rgba(0,0,0,.2);background:#2A241E;color:#FFFDF8;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25)}" +
-    ".tpb-mt.feed{bottom:auto!important;top:calc(64px + env(safe-area-inset-top));font-size:12px;padding:7px 12px;background:rgba(0,0,0,.55);border-color:rgba(255,255,255,.3)}" +
-    ".tpb-mt[data-state=busy]{opacity:.8;cursor:progress}.tpb-mt[data-state=err]{opacity:.6;cursor:default}" +
+  var css = ".i18n-lang{all:initial;box-sizing:border-box;position:fixed;top:calc(8px + env(safe-area-inset-top));right:8px;z-index:9000;font:600 12px/1 system-ui,sans-serif;padding:6px 9px;border-radius:999px;border:1px solid rgba(0,0,0,.18);background:rgba(255,253,248,.92);color:#2A241E;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.15)}" +
+    ".i18n-lang.i18n-in{position:static;box-shadow:none;margin:0 6px 0 0;flex:none;align-self:center}" +
+    ".i18n-lang.i18n-dark{background:rgba(0,0,0,.35);color:#fff;border-color:rgba(255,255,255,.35);font-size:11px;padding:5px 7px}" +
+    ".i18n-mt{all:initial;box-sizing:border-box;height:auto;width:auto;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));z-index:9000;font:600 13px/1 system-ui,sans-serif;padding:9px 14px;border-radius:999px;border:1px solid rgba(0,0,0,.2);background:#2A241E;color:#FFFDF8;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25)}" +
+    ".i18n-mt.i18n-top{bottom:auto!important;top:calc(64px + env(safe-area-inset-top));font-size:12px;padding:7px 12px;background:rgba(0,0,0,.55);border-color:rgba(255,255,255,.3)}" +
+    ".i18n-mt[data-state=busy]{opacity:.8;cursor:progress}.i18n-mt[data-state=err]{opacity:.6;cursor:default}" +
     "html.tpb-wait body{visibility:hidden}";
   var st = document.createElement("style"); st.textContent = css;
   (document.head || document.documentElement).appendChild(st);
@@ -180,7 +180,7 @@
   function setPill(state) {
     if (!pill) {
       pill = document.createElement("button"); pill.type = "button"; pill.id = "tpbMt"; pill.setAttribute("data-noi18n", "");
-      pill.className = "tpb-mt" + (document.querySelector(".ftabs") ? " feed" : ""); pill.onclick = onPill; document.body.appendChild(pill);
+      pill.className = "i18n-mt" + (document.querySelector(".ftabs") ? " i18n-top" : ""); pill.onclick = onPill; document.body.appendChild(pill);
     }
     pill.dataset.state = state;
     pill.textContent = state === "busy" ? "Translating…" : state === "on" ? "Show original" : state === "err" ? "Translation unavailable" : "🌐 Translate posts";
