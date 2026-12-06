@@ -371,5 +371,30 @@
     "added": "2026-12-01",
     "fb_style": "both",
     "goal": "あの頃の自分を、もう一度ここで再現したいあなたへ"
+  },
+  {
+    "slug": "skirmish",
+    "title": "Skirmish",
+    "author": "Skirmish",
+    "creator": "",
+    "x": "",
+    "stage": "体験版",
+    "check": "楽しさ",
+    "genre": "ストラテジー",
+    "minutes": "10分以上",
+    "oneliner": "部隊を拠点に送り、エンプレス・ルビーと陣地を取り合うターン制のRTS。脅しや買収で交渉もできる（PCブラウザ・英語）",
+    "question": "",
+    "highlights": [],
+    "play": "https://skirmish-game.vercel.app/?t=playtest&utm_source=playtest_club_jp&utm_medium=directory&utm_campaign=skirmish_playtest",
+    "youtube": "",
+    "clip": "",
+    "color": "#b8324a",
+    "bg": "#10141c",
+    "platform": "pc",
+    "controls": "マウス",
+    "added": "2026-12-06",
+    "fb_style": "both",
+    "goal": "",
+    "open": "page"
   }
 ]

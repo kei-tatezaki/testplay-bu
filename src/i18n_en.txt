@@ -1323,3 +1323,8 @@ WASD＋マウス／タッチ ⇒ WASD + mouse / touch
 ：載った作品は、運営がかならず遊んで感想を送ります。まだ始めたばかりで部員は少ないぶん、一本一本をちゃんと見ます。 ⇒ : every listed game gets played by the organizer, who sends you feedback. We've only just started and the club is still small, so each game gets real attention.
 最初のメンバーとして、いっしょに広げる ⇒ Grow it together as a founding member
 ：テストプレイ部は、まだできたばかりの小さな部室です。最初に来てくれた作り手と、どんな場所にしていくかを一緒に決めて、一緒に広げていきたいと思っています。ほしい機能や気になるところは、気軽に教えてください。 ⇒ : Testplay Club is a brand-new, small clubroom. I'd love to decide together with the first creators what kind of place it becomes — and grow it together. If there's a feature you want or something that bugs you, just tell me.
+部隊を拠点に送り、エンプレス・ルビーと陣地を取り合うターン制のRTS。脅しや買収で交渉もできる（PCブラウザ・英語） ⇒ A turn-based strategy game: send troops to monuments and fight Empress Ruby for territory — you can even threaten or bribe her (PC browser, English).
+ストラテジー ⇒ Strategy
+マウス ⇒ Mouse
+▶ 遊ぶ（{n}分以上） ↗ ⇒ ▶ Play ({n}+ min) ↗
+操作：{x} ⇒ Controls: {x}
