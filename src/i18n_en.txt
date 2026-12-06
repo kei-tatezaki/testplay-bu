@@ -1328,3 +1328,5 @@ WASD＋マウス／タッチ ⇒ WASD + mouse / touch
 マウス ⇒ Mouse
 ▶ 遊ぶ（{n}分以上） ↗ ⇒ ▶ Play ({n}+ min) ↗
 操作：{x} ⇒ Controls: {x}
+リアルタイムストラテジー（RTS） ⇒ Real-time strategy (RTS)
+マウス操作。王国に名前を付けて「BATTLE!」を押し、エンプレス・ルビーとの対戦を選びます ⇒ Mouse. Name your kingdom, press "BATTLE!", and choose the match against Empress Ruby
