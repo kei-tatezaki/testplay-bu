@@ -279,3 +279,14 @@ button.mk:hover{background:var(--paper-2)}
 .fi-rec{margin:0;padding:0;list-style:none;display:grid;gap:4px;font-size:14px}
 .fi-lv{display:inline-block;font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:2px;padding:0 6px}
 .pwa-link{font:inherit;color:var(--ao);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer;min-height:44px}
+
+/* 動く背景：載っている作品の画面が横に流れる帯（飾り） */
+.shotwall{position:relative;overflow:hidden;display:grid;gap:8px;padding:10px 0;margin:-1px -1px 0;border-radius:inherit;border-bottom-left-radius:0;border-bottom-right-radius:0;background:#1f1b17;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.sw-row{display:flex;width:max-content;animation:sw-move var(--d,70s) linear infinite}
+.sw-row.rev{animation-direction:reverse}
+.sw-track{display:flex;gap:8px;padding-right:8px}
+.sw-track img{display:block;height:var(--swh,62px);width:auto;border-radius:4px;opacity:.92}
+@keyframes sw-move{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (min-width:768px){.shotwall{--swh:96px}}
+@media (prefers-reduced-motion:reduce){.sw-row{animation:none}}
+.hero-c .shotwall{margin:0 0 4px}

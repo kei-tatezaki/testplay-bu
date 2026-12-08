@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob: https://jwrzqaxuvmdbroemenng.supabase.co; connect-src 'self' blob: data: https://jwrzqaxuvmdbroemenng.supabase.co wss://jwrzqaxuvmdbroemenng.supabase.co; frame-src 'self' https:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<script src="../../assets/i18n.js?v=855d3c9a"></script>
+<script src="../../assets/i18n.js?v=5b630ed4"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ひとつだけちがう｜テストプレイ部</title>
 <meta name="description" content="1つだけ色がちがうマスをさがす、30秒の目のよさ勝負。">
@@ -97,7 +97,7 @@ addEventListener('load',()=>{ if(!window.TPB||!TPB.fi) return; TPB.fi.public('od
  try{
   const r=await fetch('https://jwrzqaxuvmdbroemenng.supabase.co/rest/v1/feedback?select=again,reach,stop_at,good,bad,answer,free,is_dev,liked_by_dev,created_at&game_slug=eq.odd&order=created_at.desc&limit=100',{headers:{apikey:'sb_publishable_eEHa90AqCPKyQuo7jjMasA_sGbpPh2u'}});
   const rows=await r.json();
-  if(!Array.isArray(rows)||!rows.length){box.innerHTML='<div class="eb"><img class="eb-img" src="../../assets/art/empty_board.webp" alt="" width="180" height="180" loading="lazy"><p class="eb-t">まだ感想はありません。遊んだら、ひとこと送ってみてね</p></div>';return}
+  if(!Array.isArray(rows)||!rows.length){box.innerHTML='<div class="eb"><p class="eb-t">まだ感想はありません。遊んだら、ひとこと送ってみてね</p></div>';return}
   const much=rows.filter(x=>x.again==='すごく遊びたい').length, end=rows.filter(x=>x.reach==='最後まで').length;
   sum.textContent=rows.length<5?rows.length+'件（5件たまると、割合も出します）':rows.length+'件 ・ 「すごく遊びたい」'+Math.round(much/rows.length*100)+'% ・ 最後まで遊んだ '+Math.round(end/rows.length*100)+'%';
   box.innerHTML=rows.map(x=>'<div class="fbitem"><div class="fbh">'+(x.liked_by_dev?'<span class="chip check">作者のいいね</span> ':'')+(x.is_dev?'<span class="chip">開発者</span> ':'')+'<b>'+esc(x.again)+'</b> ・ '+esc(x.reach)+(x.stop_at?'（'+esc(x.stop_at)+'）':'')+'</div>'+(x.good.length?'<div>よかった：'+x.good.map(esc).join('、')+'</div>':'')+(x.bad.length?'<div>気になった：'+x.bad.map(esc).join('、')+'</div>':'')+(x.answer?'<div>作者の質問への答え：'+esc(({'◎ できた':'はい','○ だいたい':'まあまあ','△ いまいち':'いいえ'})[x.answer]||x.answer)+'</div>':'')+(x.free?'<p>'+esc(x.free)+'</p>':'')+'<div class="by">'+new Date(x.created_at).toLocaleDateString('ja-JP')+'</div></div>').join('');

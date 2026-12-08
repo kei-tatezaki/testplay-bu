@@ -200,8 +200,43 @@ def make_r18_og(game, out):
     im.save(out, optimize=True)
 
 
+def wall_items(games):
+    """動く背景（ショット・ウォール）に使う作品：games.json で wall: true のもの（背景に使ってよいと分かっている作品だけ）。小さい webp を作る"""
+    out = []
+    d = ROOT / "assets/wall"; d.mkdir(parents=True, exist_ok=True)
+    for g in games:
+        src = ROOT / f"shots/{g['slug']}.png"
+        if not g.get("wall") or is_r18(g) or not src.exists():
+            continue
+        dst = d / f"{g['slug']}.webp"
+        im = Image.open(src).convert("RGB")
+        h = 220; w = max(1, round(im.width * h / im.height))
+        if not dst.exists() or dst.stat().st_mtime < src.stat().st_mtime:
+            im.resize((w, h), Image.LANCZOS).save(dst, "WEBP", quality=72, method=6)
+        out.append({"slug": g["slug"], "title": g["title"], "w": w, "h": h})
+    for f in d.glob("*.webp"):
+        if f.stem not in {x["slug"] for x in out}:
+            f.unlink()
+    return out
+
+
+def wall_html(items, prefix, rows=3):
+    """作品のスクリーンショットが横に流れる帯。飾りなので読み上げない。動きを減らす設定では止まる"""
+    if not items:
+        return ""
+    rws = []
+    for r in range(rows):
+        k = (r * 5) % len(items)
+        seq = items[k:] + items[:k]
+        if r % 2:
+            seq = seq[::-1]
+        imgs = "".join(f'<img src="{prefix}assets/wall/{e(x["slug"])}.webp" alt="" width="{x["w"]}" height="{x["h"]}" loading="lazy" decoding="async">' for x in seq)
+        rws.append(f'<div class="sw-row{" rev" if r % 2 else ""}" style="--d:{70 + r * 14}s"><div class="sw-track">{imgs * 2}</div><div class="sw-track">{imgs * 2}</div></div>')
+    return f'<div class="shotwall" aria-hidden="true">{"".join(rws)}</div>'
+
+
 def make_site_og(out):
-    """サイト共通のOG：紙色の背景、左に名前と一言、右に部室の写真（白フチ・傾き・テープ）"""
+    """サイト共通のOG：紙色の背景、左に名前と一言、右に載っている作品の画面をななめに並べる"""
     from PIL import ImageFilter
     W, H = 1200, 630
     im = Image.new("RGB", (W, H), (246, 241, 231))
@@ -212,26 +247,39 @@ def make_site_og(out):
     f2 = font(FONT_BOLD, 42)
     d.text((70, 285), "作る人どうしで、", font=f2, fill=ink)
     d.text((70, 340), "遊び合う部室。", font=f2, fill=ink)
-    w = d.textlength("作る人どうしで、", font=f2)
-    d.line([(70, 396), (70 + w * 0.5, 390), (70 + w, 396)], fill=shu, width=5, joint="curve")
+    w2 = d.textlength("作る人どうしで、", font=f2)
+    d.line([(70, 396), (70 + w2 * 0.5, 390), (70 + w2, 396)], fill=shu, width=5, joint="curve")
     d.text((70, 450), "スワイプして、遊んで、ひとこと感想。", font=font(FONT_REG, 26), fill=muted)
-    art = ROOT / "assets/art/clubroom.webp"
-    if art.exists():
-        ph = Image.open(art).convert("RGB").resize((450, 343))
-        frame = Image.new("RGB", (450 + 28, 343 + 40), (255, 253, 248))
-        frame.paste(ph, (14, 14))
-        fa = frame.convert("RGBA")
-        tape = Image.new("RGBA", (130, 36), (226, 169, 59, 215))
-        fa.alpha_composite(tape, (fa.width // 2 - 65, -0)) if False else None
-        sh = Image.new("RGBA", (fa.width + 80, fa.height + 80), (0, 0, 0, 0))
-        m = Image.new("L", fa.size, 150)
-        sh.paste((60, 40, 20, 255), (40, 52), m)
-        sh = sh.filter(ImageFilter.GaussianBlur(14))
-        sh.alpha_composite(fa, (40, 40))
-        tp = Image.new("RGBA", (130, 38), (226, 169, 59, 225))
-        sh.alpha_composite(tp.rotate(3, expand=True, resample=Image.BICUBIC), (40 + fa.width // 2 - 65, 28))
-        sh = sh.rotate(2, expand=True, resample=Image.BICUBIC)
-        im.paste(sh, (W - sh.width - 20, (H - sh.height) // 2 + 6), sh)
+    shots = sorted((ROOT / "assets/wall").glob("*.webp"))
+    if shots:
+        # 右側に、載っている作品の画面を3列でななめに並べる
+        col = Image.new("RGBA", (640, 900), (0, 0, 0, 0))
+        xs, y0 = [0, 215, 430], [-40, -150, -90]
+        i = 0
+        for c in range(3):
+            y = y0[c]
+            while y < 900:
+                sh = Image.open(shots[i % len(shots)]).convert("RGB"); i += 1
+                w = 200; h = round(sh.height * w / sh.width)
+                sh = sh.resize((w, h), Image.LANCZOS)
+                fr = Image.new("RGB", (w + 10, h + 10), (255, 253, 248)); fr.paste(sh, (5, 5))
+                col.paste(fr, (xs[c], y)); y += h + 22
+        col = col.rotate(-8, expand=True, resample=Image.BICUBIC)
+        im.paste(col, (W - 520, (H - col.height) // 2), col)
+        fade = Image.new("L", (W, H), 0)
+        fd = ImageDraw.Draw(fade)
+        for x in range(160):
+            fd.line([(W - 560 + x, 0), (W - 560 + x, H)], fill=int(255 * (1 - x / 160)))
+        fd.rectangle([0, 0, W - 560, H], fill=255)
+        bg = Image.new("RGB", (W, H), (246, 241, 231))
+        im = Image.composite(bg, im, fade)
+        d = ImageDraw.Draw(im)
+        d.rectangle([0, 0, 18, H], fill=(200, 64, 31))
+        d.text((70, 165), "テストプレイ部", font=font(FONT_BOLD, 76), fill=ink)
+        d.text((70, 285), "作る人どうしで、", font=f2, fill=ink)
+        d.text((70, 340), "遊び合う部室。", font=f2, fill=ink)
+        d.line([(70, 396), (70 + w2 * 0.5, 390), (70 + w2, 396)], fill=shu, width=5, joint="curve")
+        d.text((70, 450), "スワイプして、遊んで、ひとこと感想。", font=font(FONT_REG, 26), fill=muted)
     out.parent.mkdir(parents=True, exist_ok=True)
     im.save(out, optimize=True)
 
@@ -1069,6 +1117,7 @@ def build():
             g["thumb"] = f"shots/{g['slug']}.png"
     (ROOT / "assets").mkdir(exist_ok=True)
     (ROOT / "assets/style.css").write_text(CSS.strip() + "\n" + (ROOT / "src/style_v2.css").read_text(encoding="utf-8"), encoding="utf-8")
+    WALL = wall_items(games)
     make_site_og(ROOT / "og/site.png")
     checks = sorted({g.get("check") for g in games if g.get("check")})
 
@@ -1139,7 +1188,7 @@ addEventListener('load',()=>{{ if(!window.TPB||!TPB.fi) return; TPB.fi.public('{
  try{{
   const r=await fetch('{SB_URL}/rest/v1/feedback?select=again,reach,stop_at,good,bad,answer,free,is_dev,liked_by_dev,created_at&game_slug=eq.{g['slug']}&order=created_at.desc&limit=100',{{headers:{{apikey:'{SB_KEY}'}}}});
   const rows=await r.json();
-  if(!Array.isArray(rows)||!rows.length){{box.innerHTML='<div class="eb"><img class="eb-img" src="../../assets/art/empty_board.webp" alt="" width="180" height="180" loading="lazy"><p class="eb-t">まだ感想はありません。遊んだら、ひとこと送ってみてね</p></div>';return}}
+  if(!Array.isArray(rows)||!rows.length){{box.innerHTML='<div class="eb"><p class="eb-t">まだ感想はありません。遊んだら、ひとこと送ってみてね</p></div>';return}}
   const much=rows.filter(x=>x.again==='すごく遊びたい').length, end=rows.filter(x=>x.reach==='最後まで').length;
   sum.textContent=rows.length<5?rows.length+'件（5件たまると、割合も出します）':rows.length+'件 ・ 「すごく遊びたい」'+Math.round(much/rows.length*100)+'% ・ 最後まで遊んだ '+Math.round(end/rows.length*100)+'%';
   box.innerHTML=rows.map(x=>'<div class="fbitem"><div class="fbh">'+(x.liked_by_dev?'<span class="chip check">作者のいいね</span> ':'')+(x.is_dev?'<span class="chip">開発者</span> ':'')+'<b>'+esc(x.again)+'</b> ・ '+esc(x.reach)+(x.stop_at?'（'+esc(x.stop_at)+'）':'')+'</div>'+(x.good.length?'<div>よかった：'+x.good.map(esc).join('、')+'</div>':'')+(x.bad.length?'<div>気になった：'+x.bad.map(esc).join('、')+'</div>':'')+(x.answer?'<div>作者の質問への答え：'+esc(({{'◎ できた':'はい','○ だいたい':'まあまあ','△ いまいち':'いいえ'}})[x.answer]||x.answer)+'</div>':'')+(x.free?'<p>'+esc(x.free)+'</p>':'')+'<div class="by">'+new Date(x.created_at).toLocaleDateString('ja-JP')+'</div></div>').join('');
@@ -1195,7 +1244,7 @@ addEventListener('load',()=>{{ if(!window.TPB||!TPB.fi) return; TPB.fi.public('{
 <main id="list" class="grid">
 {cards}
 </main>
-<div class="empty eb" id="empty" hidden><img class="eb-img" src="assets/art/empty_board.webp" alt="" width="640" height="640" loading="lazy"><p class="eb-t">この条件の作品はありません。条件を外して、ほかの作品を見てみよう。</p><button type="button" class="btn" id="fReset" style="min-height:44px">条件をリセット</button></div>
+<div class="empty eb" id="empty" hidden><p class="eb-t">この条件の作品はありません。条件を外して、ほかの作品を見てみよう。</p><button type="button" class="btn" id="fReset" style="min-height:44px">条件をリセット</button></div>
 <footer><span>遊ぶのは登録なし。感想を書くときだけログイン</span><span>{len(games)}作品</span><a href="./creators.html">作品を載せたい人へ</a><a href="./me.html">マイページ</a><a href="./privacy.html">集める情報と使い道</a><a href="./terms.html">利用規約</a><a href="./dev.html">開発者ページ</a></footer>
 </div>
 <script>
@@ -1249,8 +1298,7 @@ addEventListener('load',()=>{{if(!(window.TPB&&TPB.follow))return;TPB.follow.min
     creators = f"""<div class="wrap">
 <header class="bar"><a class="brand" href="./"><img src="assets/icon-192.png" alt="" width="32" height="32">テストプレイ部</a><span class="brand-tag" aria-hidden="true">作る人どうしで、遊び合う部室</span><span class="bar-r"><a class="btn ghost" href="./">▶ ショート</a><span data-me></span></span></header>
 <main class="cols rside"><div class="maincol">
-<section class="card hero-c"><div class="body">
-<figure class="ch-photo"><img src="assets/art/clubroom.webp" alt="コルクボードにゲームの写真が貼られた部室" width="1100" height="839" loading="lazy"></figure>
+<section class="card hero-c">{wall_html(WALL, "")}<div class="body">
 <p class="eyebrow">作品を載せたい人へ{" ・ いまは運営のお試し作品だけ。最初の作品を募集中です" if all_sample(games) else ""}</p>
 <h1 data-headline><span class="hu-k">説明するより、</span><br>遊んでもらおう。</h1>
 <ul class="checks why">
@@ -1533,6 +1581,7 @@ details.mini>summary{{cursor:pointer;min-height:44px;display:flex;align-items:ce
 <ul>
 <li><b>作品の権利は、作った人のままです。</b>テストプレイ部のものにはなりません</li>
 <li>応募した人は、テストプレイ部が作品を紹介するために、作品名・説明・画像・動画を、このサイト・公式Discord・運営のSNS（X・YouTube）で、無料で使うことを許可します。紹介のために、動画を短く切る・小さくする・サムネイルを作る、などの加工をすることがあります</li>
+<li>応募フォームで「背景や宣伝にも使ってOK」にチェックした作品は、作品そのものの紹介のほかに、テストプレイ部というサイト全体の紹介（サイトの背景で作品の画面が流れる帯、サイトの宣伝画像・動画など）にも、画面を使うことがあります。チェックを外した作品は、この使い方をしません。あとから外したいときは、連絡をもらえれば、次にサイトを更新するときに外します</li>
 <li>載せるのをやめたいときは、いつでも運営に連絡してください。サイトからはずします（すでに送られたSNSの投稿などは、できる範囲で消します）</li>
 <li>応募できるのは、自分（またはチーム）で作った作品で、絵・音・フォント・コードなどの素材を、使ってよい条件で使っているものだけです</li>
 <li>人のパソコンやアカウントに害をあたえるもの（ウイルス、情報をぬすむ仕組み、勝手に送金させる仕組みなど）を入れた作品は、応募できません</li>

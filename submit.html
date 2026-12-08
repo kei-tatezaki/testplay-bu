@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob: https://jwrzqaxuvmdbroemenng.supabase.co; connect-src 'self' blob: data: https://jwrzqaxuvmdbroemenng.supabase.co wss://jwrzqaxuvmdbroemenng.supabase.co; frame-src 'self' https:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<script src="assets/i18n.js?v=855d3c9a"></script>
+<script src="assets/i18n.js?v=5b630ed4"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>作品を応募する｜テストプレイ部</title>
 <meta name="description" content="ブラウザで遊べるURLがあれば、ここから作品を応募できます。">
@@ -140,7 +140,7 @@ function drawPts(){
 function sel(opts,val){ const s=el('select',null,opts.map(o=>el('option',{value:Array.isArray(o)?o[0]:o},Array.isArray(o)?o[1]:o))); if(val) s.value=val; return s }
 function done(text,card){
   main.replaceChildren(el('section',{class:'card'},el('div',{class:'body',style:'text-align:center'},
-    el('img',{class:'art-top art-cheer',src:'./assets/art/cheer.webp',alt:'応募を喜ぶ3人の部員',width:640,height:332}),
+    
     el('h1',{style:'font-size:22px;margin:0'},'送ったよ！ありがとう'),
     el('p',{style:'margin:0'},text),
     card?el('p',{style:'margin:0;font-size:14px'},'遊ばれた数と感想は、あとで実績として使えます'):null,
@@ -361,6 +361,10 @@ function newForm(){
   const agree=el('input',{type:'checkbox',name:'agree',required:true,style:'width:20px;height:20px;margin:2px 0 0;flex:none'});
   const agreeLab=el('label',{style:'display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.6;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--card)'},agree,
     el('span',null,'自分（またはチーム）で作った作品で、絵・音・フォントなどの素材も、使ってよいものだけを使っています。',el('a',{href:'./terms.html#works',target:'_blank',rel:'noopener'},'利用規約'),'に同意して応募します。'));
+  // 背景・宣伝に画面を使ってよいか（任意。最初からチェック。外してもよい）
+  const wallOk=el('input',{type:'checkbox',name:'wall_ok',checked:true,style:'width:20px;height:20px;margin:2px 0 0;flex:none'});
+  const wallLab=el('label',{style:'display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.6;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--card)'},wallOk,
+    el('span',null,'この作品の画面を、テストプレイ部の背景（作品の画面が流れる帯）や、サイトの宣伝画像にも使ってOKです。',el('span',{class:'muted'},'（任意。外しても応募できます。あとから外したいときは連絡してね）')));
   const G=[]; let oneLab;
   const form=el('form',{class:'form card',style:'padding:16px',novalidate:true},
     el('h1',{style:'font-size:22px;margin:0'},'作品を応募する'),
@@ -383,6 +387,7 @@ function newForm(){
     L('画像のURL',false,'任意。なければ運営が作ります',f.image_url),
     L('メモ',false,'運営に伝えたいこと。プレイ動画のURLがあれば、ここに書いてもOK（任意）',f.note),
     agreeLab,
+    wallLab,
     msg, btn, el('p',{class:'msg err',id:'ptShort','aria-live':'polite'}));
   let subType='game';
   function setType(t){ subType=t; const isM=t==='model'; tyDesc.textContent=TY.find(o=>o[0]===t)[2];
@@ -452,7 +457,7 @@ function newForm(){
     if(!d.oneliner){ T.fieldErr(form,f.oneliner,'一言（何をするゲーム？）を入れてね'); return }
     if(!/^https:\/\/\S+$/.test(d.play_url||'')){ T.fieldErr(form,f.play_url,'遊べるURLは https:// から始まるものを入れてね'); return }
     if(d.image_url&&!/^https:\/\/\S+$/.test(d.image_url)){ T.fieldErr(form,f.image_url,ERR.bad_url); return }
-    d.play_kind=pk.kind; d.fb_style=(form.querySelector('input[name=fbstyle]:checked')||{}).value||'both';
+    d.wall_ok=wallOk.checked?'yes':'no'; d.play_kind=pk.kind; d.fb_style=(form.querySelector('input[name=fbstyle]:checked')||{}).value||'both';
     { const mb=mbIn.value.trim(); if(mb){ if(!/^[0-9]{1,6}(\.[0-9]{1,2})?$/.test(mb)||+mb<=0){ T.fieldErr(form,mbIn,'容量の目安は、MBの数字だけで入れてね（例：25）'); return } d.size_mb=mb } }
     if(pk.kind==='download'){
       const bad=dlCheck(d.play_url); if(bad){ T.fieldErr(form,f.play_url,DL_MSG[bad]); return }
