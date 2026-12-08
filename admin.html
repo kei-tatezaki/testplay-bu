@@ -155,6 +155,7 @@ dialog.mr::backdrop{background:rgba(42,36,30,.55)}
     <button role="tab" data-tab="owners">作者</button>
     <button role="tab" data-tab="subs">応募 <span id="subN"></span></button>
     <button role="tab" data-tab="reports">報告 <span id="repN"></span></button>
+    <button role="tab" data-tab="accts">アカウント <span id="acN"></span></button>
     <button role="tab" data-tab="profiles">プロフィール</button>
     <button role="tab" data-tab="pts">ポイント</button>
     <button role="tab" data-tab="ai">AIコーチ</button>
@@ -226,6 +227,14 @@ dialog.mr::backdrop{background:rgba(42,36,30,.55)}
     <div class="card" style="padding:0 12px;overflow-x:auto"><table>
       <thead><tr><th>日時</th><th>相手</th><th>理由</th><th>くわしく</th><th>送った人</th><th>操作</th></tr></thead>
       <tbody id="repRows"></tbody>
+    </table></div>
+  </div>
+
+  <div data-panel="accts" hidden>
+    <p class="muted" style="margin-top:0">ログインしたことのある人の全員です（新しい順）。プロフィールを作っていない人は名前が空です。メールアドレスは運営だけが見られます。外に出さないでね。</p>
+    <div class="card" style="padding:0 12px;overflow-x:auto"><table>
+      <thead><tr><th>アイコン</th><th>名前 / ID</th><th>メール</th><th>ログイン方法</th><th>作った日</th><th>最後のログイン</th><th>感想</th><th>応募</th><th>作者の作品</th></tr></thead>
+      <tbody id="acRows"></tbody>
     </table></div>
   </div>
 
@@ -379,7 +388,7 @@ document.querySelectorAll('[role=tab]').forEach(b => b.onclick = () => {
   document.querySelectorAll('[data-panel]').forEach(p => p.hidden = p.dataset.panel !== b.dataset.tab);
 });
 
-const LOADERS = { overview: () => loadOverview(), fb: () => loadFb(), games: () => loadGames(), bans: () => loadBans(), owners: () => loadOwners(), subs: () => loadSubs(), reports: () => loadReports(), profiles: () => loadProfiles(), pts: () => loadPts(), ai: () => loadAi() };
+const LOADERS = { overview: () => loadOverview(), fb: () => loadFb(), games: () => loadGames(), bans: () => loadBans(), owners: () => loadOwners(), subs: () => loadSubs(), reports: () => loadReports(), accts: () => loadAccts(), profiles: () => loadProfiles(), pts: () => loadPts(), ai: () => loadAi() };
 function setLoadErr(k, failed){
   const panel = document.querySelector('[data-panel="' + k + '"]'); if (!panel) return;
   let box = panel.querySelector(':scope > .loaderr');
@@ -709,6 +718,20 @@ $('repRows').onclick = async (e) => {
   if (h) { if (!(await ask('プロフィールを非表示にしますか？', '@' + h.dataset.hide + ' のプロフィールが、ほかの人から見えなくなります。あとで戻せます。', false))) return;
     toast(await rpc('admin_profile_hide', { h: h.dataset.hide, hide: true })); await loadProfiles(); }
 };
+
+// ---- アカウント ----
+async function loadAccts(){
+  const rows = await rpc('admin_accounts');
+  $('acN').textContent = rows.length ? '(' + rows.length + ')' : '';
+  const PROV = { email: 'メール', google: 'Google', github: 'GitHub', discord: 'Discord' };
+  $('acRows').innerHTML = rows.map(a => `<tr style="${a.hidden ? 'opacity:.55' : ''}">
+    <td>${a.avatar_url ? `<img src="${esc(a.avatar_url)}" alt="" width="32" height="32" style="border-radius:50%;object-fit:cover">` : '—'}</td>
+    <td>${a.handle ? `${esc(a.name)}<div><a href="profile.html?u=${esc(a.handle)}" target="_blank">@${esc(a.handle)}</a></div>` : `<span class="muted">${a.meta_name ? esc(a.meta_name) + '（プロフィールなし）' : 'プロフィールなし'}</span>`}</td>
+    <td class="free">${esc(a.email || '')}</td><td>${esc(PROV[a.provider] || a.provider || '')}</td>
+    <td>${fmt(a.created_at)}</td><td>${a.last_sign_in_at ? fmt(a.last_sign_in_at) : '—'}</td>
+    <td>${nf(a.feedback_n)}</td><td>${nf(a.sub_n)}</td><td>${esc(a.owner_of || '')}</td></tr>`).join('')
+    || '<tr><td colspan="9" class="muted">まだアカウントはありません</td></tr>';
+}
 
 // ---- プロフィール ----
 async function loadProfiles(){
