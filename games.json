@@ -382,7 +382,9 @@
     "controls": "",
     "added": "2026-12-01",
     "fb_style": "both",
-    "goal": "あの頃の自分を、もう一度ここで再現したいあなたへ"
+    "goal": "あの頃の自分を、もう一度ここで再現したいあなたへ",
+    "wall": true,
+    "wall_credit": "https://evernotebot.itch.io/secondbrain"
   },
   {
     "slug": "skirmish",
@@ -407,6 +409,7 @@
     "added": "2026-12-06",
     "fb_style": "both",
     "goal": "",
-    "open": "page"
+    "open": "page",
+    "wall": true
   }
 ]

@@ -213,7 +213,7 @@ def wall_items(games):
         h = 220; w = max(1, round(im.width * h / im.height))
         if not dst.exists() or dst.stat().st_mtime < src.stat().st_mtime:
             im.resize((w, h), Image.LANCZOS).save(dst, "WEBP", quality=72, method=6)
-        out.append({"slug": g["slug"], "title": g["title"], "w": w, "h": h})
+        out.append({"slug": g["slug"], "title": g["title"], "w": w, "h": h, "credit": g.get("wall_credit", "")})
     for f in d.glob("*.webp"):
         if f.stem not in {x["slug"] for x in out}:
             f.unlink()
@@ -232,7 +232,12 @@ def wall_html(items, prefix, rows=3):
             seq = seq[::-1]
         imgs = "".join(f'<img src="{prefix}assets/wall/{e(x["slug"])}.webp" alt="" width="{x["w"]}" height="{x["h"]}" loading="lazy" decoding="async">' for x in seq)
         rws.append(f'<div class="sw-row{" rev" if r % 2 else ""}" style="--d:{70 + r * 14}s"><div class="sw-track">{imgs * 2}</div><div class="sw-track">{imgs * 2}</div></div>')
-    return f'<div class="shotwall" aria-hidden="true">{"".join(rws)}</div>'
+    # 出典の表示を条件に使わせてもらっている作品は、帯の下に作品名と出典URLを出す
+    cr = [x for x in items if x.get("credit")]
+    note = ""
+    if cr:
+        note = '<p class="sw-credit">背景の作品：' + "、".join(f'{e(x["title"])}（<a href="{e(x["credit"])}" target="_blank" rel="noopener">{e(re.sub(r"^https?://", "", x["credit"]))}</a>）' for x in cr) + "</p>"
+    return f'<div class="shotwall" aria-hidden="true">{"".join(rws)}</div>{note}'
 
 
 def make_site_og(out):
@@ -250,7 +255,8 @@ def make_site_og(out):
     w2 = d.textlength("作る人どうしで、", font=f2)
     d.line([(70, 396), (70 + w2 * 0.5, 390), (70 + w2, 396)], fill=shu, width=5, joint="curve")
     d.text((70, 450), "スワイプして、遊んで、ひとこと感想。", font=font(FONT_REG, 26), fill=muted)
-    shots = sorted((ROOT / "assets/wall").glob("*.webp"))
+    no_og = {g["slug"] for g in json.loads((ROOT / "games.json").read_text()) if g.get("wall_credit")}
+    shots = sorted(f for f in (ROOT / "assets/wall").glob("*.webp") if f.stem not in no_og)
     if shots:
         # 右側に、載っている作品の画面を3列でななめに並べる
         col = Image.new("RGBA", (640, 900), (0, 0, 0, 0))

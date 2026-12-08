@@ -693,3 +693,6 @@ button.mk:hover{background:var(--paper-2)}
 @media (min-width:768px){.shotwall{--swh:96px}}
 @media (prefers-reduced-motion:reduce){.sw-row{animation:none}}
 .hero-c .shotwall{margin:0 0 4px}
+.sw-credit{margin:6px 14px 0;font-size:11px;color:var(--muted)}
+.sw-credit a{color:inherit}
+.hero-c .sw-credit{padding:0 16px;margin:6px 0 0}
