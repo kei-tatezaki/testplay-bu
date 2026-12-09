@@ -1333,3 +1333,4 @@ WASD＋マウス／タッチ ⇒ WASD + mouse / touch
 この作品の画面を、テストプレイ部の背景（作品の画面が流れる帯）や、サイトの宣伝画像にも使ってOKです。 ⇒ Testplay Club may also use screenshots of this game in the site background (the scrolling strip of games) and in promo images for the site.
 （任意。外しても応募できます。あとから外したいときは連絡してね） ⇒ (Optional. You can still submit with this unchecked, and you can ask us to remove it later.)
 背景の作品： ⇒ Games in the background: 
+X で共有する ⇒ Share on X

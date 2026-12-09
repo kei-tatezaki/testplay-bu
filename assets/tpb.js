@@ -107,6 +107,17 @@
     } catch (e) { if (e && e.name === "AbortError") return; prompt("このリンクをコピーしてね", url) }
   };
 
+  // X に共有：作品ページのリンクと一言を入れて、X の投稿画面を開く（投稿するかは本人が決める）
+  T.shareX = function (g, url, isOwner) {
+    var lang = "ja";
+    try { lang = localStorage.getItem("tpb_lang") || ((navigator.language || "ja").indexOf("ja") === 0 ? "ja" : "en") } catch (e) {}
+    var t = lang === "ja"
+      ? (isOwner ? "「" + g.title + "」をテストプレイ部に載せています。ブラウザですぐ遊べるので、遊んで一言感想をもらえたらうれしいです！\n#テストプレイ部 #インディーゲーム" : "テストプレイ部で「" + g.title + "」を遊びました。\n#テストプレイ部 #インディーゲーム")
+      : (isOwner ? "I'm collecting feedback on \"" + g.title + "\" at Testplay Club. It runs in your browser — play it and leave a quick note!\n#indiedev #playtest" : "Played \"" + g.title + "\" on Testplay Club.\n#indiegames");
+    var link = url + (url.indexOf("?") < 0 ? "?" : "&") + (lang === "ja" ? "" : "lang=en&") + "utm_source=x&utm_medium=share";
+    window.open("https://x.com/intent/post?text=" + encodeURIComponent(t) + "&url=" + encodeURIComponent(link), "_blank", "noopener");
+  };
+
   // ---- 端末の「戻る」で箱を閉じる ----
   // 箱を開くとき layer.open(名前, 閉じる関数)、画面の中のボタンで閉じるとき layer.close(名前)。
   // 「戻る」を押すと、いちばん上の箱だけが閉じる（サイトから出てしまわない）。
@@ -180,7 +191,7 @@
   }, true);
 
   // メニューの線画アイコン（14px・currentColor）。絵文字は使わない
-  var LI = { play: "M8 5l11 7-11 7z", app: "M12 4v11M8 11l4 4 4-4M5 20h14", pclist: "M3 5h18v11H3zM8 20h8M12 16v4", doc: "M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7", cal: "M4 6h16v14H4zM4 10h16M8 3v5M16 3v5", user: "M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c1-4 4-6 8-6s7 2 8 6", link: "M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1", chart: "M4 20V4M4 20h16M8 16v-5M13 16V8M18 16v-8", pen: "M4 20l1-5L16 4l4 4L9 19zM14 6l4 4", info: "M12 21a9 9 0 100-18 9 9 0 000 18zM12 11v6M12 7.5v.5", flag: "M5 21V4M5 4h12l-2 4 2 4H5" };
+  var LI = { x: "M4 4l16 16M20 4L4 20", play: "M8 5l11 7-11 7z", app: "M12 4v11M8 11l4 4 4-4M5 20h14", pclist: "M3 5h18v11H3zM8 20h8M12 16v4", doc: "M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7", cal: "M4 6h16v14H4zM4 10h16M8 3v5M16 3v5", user: "M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c1-4 4-6 8-6s7 2 8 6", link: "M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1", chart: "M4 20V4M4 20h16M8 16v-5M13 16V8M18 16v-8", pen: "M4 20l1-5L16 4l4 4L9 19zM14 6l4 4", info: "M12 21a9 9 0 100-18 9 9 0 000 18zM12 11v6M12 7.5v.5", flag: "M5 21V4M5 4h12l-2 4 2 4H5" };
   function li(k) { var s = document.createElementNS("http://www.w3.org/2000/svg", "svg"); s.setAttribute("viewBox", "0 0 24 24"); s.setAttribute("width", "14"); s.setAttribute("height", "14"); s.setAttribute("aria-hidden", "true"); s.setAttribute("fill", k === "play" ? "currentColor" : "none"); s.setAttribute("stroke", "currentColor"); s.setAttribute("stroke-width", "2"); s.setAttribute("stroke-linecap", "round"); s.setAttribute("stroke-linejoin", "round"); var p = document.createElementNS("http://www.w3.org/2000/svg", "path"); p.setAttribute("d", LI[k]); s.appendChild(p); return s }
   function mi(icon, label, o) {
     var kids = [el("span", { class: "tpb-ic", "aria-hidden": "true" }, icon), el("span", null, label)];
@@ -200,6 +211,8 @@
     box.append(mi(li("cal"), "今日のスタンプカード" + (T.mission ? "（" + T.mission.counts().n + "/3）" : ""), { onclick: function () { if (T.mission) T.mission.openCard(btn); else location.href = BASE + "me.html#stamp" } }));
     var who = mi(li("user"), "作った人を見る", { href: "#" }); who.hidden = true; box.append(who);
     var fol = mi(li("user"), "フォロー中の作品", { href: BASE + "?tab=follow" }); fol.hidden = true; fol.append(el("span", { class: "fdot", hidden: true, "aria-label": "新しい作品があります" })); box.append(fol);
+    var isOwn = false;
+    box.append(mi(li("x"), "X で共有する", { onclick: function () { closeOverlay(); T.shareX(g, url, isOwn) } }));
     box.append(mi(li("link"), "共有する（リンクをコピー）", { onclick: function () { closeOverlay(); T.share(g.title + "｜テストプレイ部", url) } }));
     var own = el("div", { hidden: true },
       el("div", { class: "tpb-ms" }, "あなたの作品"),
@@ -219,7 +232,7 @@
     function setWho(c) { if (c.handle && !opt.inProfile) { who.href = T.profileUrl(c.handle); who.lastChild.textContent = "作った人を見る（" + c.name + "）"; who.hidden = false; again() } }
     setWho(T.creatorOf(g));
     T.liveCreators().then(function (live) { setWho(T.creatorOf(g, live)) });
-    T.myGames().then(function (mine) { if (mine.indexOf(slug) >= 0) { own.hidden = false; again() } });
+    T.myGames().then(function (mine) { if (mine.indexOf(slug) >= 0) { own.hidden = false; isOwn = true; again() } });
     if (T.follow) T.follow.mine().then(function (rows) { if (!rows.length || !ov.isConnected) return; fol.hidden = false; fol.querySelector(".fdot").hidden = T.follow.newCount(rows) === 0; again() });
   };
   // data-menu="作品ID" が付いたボタンを押したらメニューを出す
