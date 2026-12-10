@@ -411,5 +411,29 @@
     "goal": "",
     "open": "page",
     "wall": true
+  },
+  {
+    "slug": "school-cleanup",
+    "title": "Japanese School Cleanup（学校掃除：小学校編・体験版）",
+    "author": "tazarosu",
+    "creator": "tazarosu",
+    "x": "",
+    "stage": "体験版",
+    "check": "楽しさ",
+    "genre": "掃除・作業ゲーム（一人称）",
+    "minutes": "10分以上",
+    "oneliner": "机を全部運んで教室を掃除する、日本の学校の掃除ゲーム（体験版）。",
+    "question": "ほうきで集めてからちりとりですくう流れは分かった？",
+    "goal": "掃除の時間の懐かしさと、机を運んで半分ずつきれいにする気持ちよさ",
+    "play": "https://tazarosu.itch.io/japanese-school-cleanup",
+    "embed": "https://itch.io/embed-upload/21238559?color=333333",
+    "youtube": "",
+    "color": "#3f7d5a",
+    "bg": "#1b1712",
+    "platform": "pc",
+    "controls": "WASDで移動、マウスで見回す、左クリック長押しで道具、1〜5で持ち替え、Eで校長と話す",
+    "added": "2026-12-10",
+    "fb_style": "both",
+    "wall": true
   }
 ]
