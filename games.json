@@ -435,5 +435,29 @@
     "added": "2026-12-10",
     "fb_style": "both",
     "wall": true
+  },
+  {
+    "slug": "asterfall",
+    "title": "ASTERFALL",
+    "author": "ssammoo",
+    "creator": "",
+    "x": "",
+    "stage": "プロトタイプ",
+    "check": "楽しさ",
+    "genre": "サバイバル・クラフト（3D）",
+    "minutes": "1〜3分",
+    "oneliner": "生きている惑星に不時着。資源を集めて基地を建て、夜ごとに来る怪物をしのぐ3Dサバイバル（PC・スマホ／英語）",
+    "question": "助けなしで、最初の5分でやることが分かった？",
+    "goal": "最初の夜を生きのびて、基地を建てる",
+    "play": "https://ssammoo.itch.io/asterfall",
+    "embed": "https://itch.io/embed-upload/21317782?color=333333",
+    "youtube": "",
+    "color": "#4a7fb0",
+    "bg": "#151a24",
+    "platform": "both",
+    "controls": "WASDで移動、マウスで見回す、Eを長押しで採掘、Tabで持ち物と作成、Bで建築、Mで地図。最初にクリックしてから始まります",
+    "added": "2026-12-12",
+    "fb_style": "both",
+    "wall": true
   }
 ]

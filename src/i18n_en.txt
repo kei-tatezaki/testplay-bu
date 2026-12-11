@@ -1334,3 +1334,8 @@ WASD＋マウス／タッチ ⇒ WASD + mouse / touch
 （任意。外しても応募できます。あとから外したいときは連絡してね） ⇒ (Optional. You can still submit with this unchecked, and you can ask us to remove it later.)
 背景の作品： ⇒ Games in the background: 
 X で共有する ⇒ Share on X
+生きている惑星に不時着。資源を集めて基地を建て、夜ごとに来る怪物をしのぐ3Dサバイバル（PC・スマホ／英語） ⇒ Crash-land on a living planet: gather resources, build a base and hold off the monsters that come each night. 3D survival (PC & mobile, English).
+助けなしで、最初の5分でやることが分かった？ ⇒ Did you understand what to do in the first 5 minutes without help?
+最初の夜を生きのびて、基地を建てる ⇒ Survive the first night and build a base
+WASDで移動、マウスで見回す、Eを長押しで採掘、Tabで持ち物と作成、Bで建築、Mで地図。最初にクリックしてから始まります ⇒ WASD to move, mouse to look, hold E to mine, Tab for inventory & crafting, B to build, M for the map. Click once to start.
+サバイバル・クラフト（3D） ⇒ Survival crafting (3D)
