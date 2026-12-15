@@ -240,23 +240,21 @@ def wall_html(items, prefix, rows=3):
     return f'<div class="shotwall" aria-hidden="true">{"".join(rws)}</div>{note}'
 
 
-def make_site_og(out):
-    """サイト共通のOG：紙色の背景、左に名前と一言、右に載っている作品の画面をななめに並べる"""
-    from PIL import ImageFilter
+def make_site_og(out, lang="ja"):
+    """サイト共通のOG：紙色の背景、左に名前と一言、右に載っている作品の画面をななめに並べる（lang="en" で英語の文字）"""
     W, H = 1200, 630
-    im = Image.new("RGB", (W, H), (246, 241, 231))
-    d = ImageDraw.Draw(im)
-    d.rectangle([0, 0, 18, H], fill=(200, 64, 31))
     ink, muted, shu = (42, 36, 30), (107, 97, 88), (200, 64, 31)
-    d.text((70, 165), "テストプレイ部", font=font(FONT_BOLD, 76), fill=ink)
-    f2 = font(FONT_BOLD, 42)
-    d.text((70, 285), "作る人どうしで、", font=f2, fill=ink)
-    d.text((70, 340), "遊び合う部室。", font=f2, fill=ink)
-    w2 = d.textlength("作る人どうしで、", font=f2)
-    d.line([(70, 396), (70 + w2 * 0.5, 390), (70 + w2, 396)], fill=shu, width=5, joint="curve")
-    d.text((70, 450), "スワイプして、遊んで、ひとこと感想。", font=font(FONT_REG, 26), fill=muted)
+    if lang == "en":
+        title, l1, l2, sub, tsz, lsz = "Testplay Club", "Indie devs play", "each other's games.", "Play, then leave a quick note.", 72, 40
+    else:
+        title, l1, l2, sub, tsz, lsz = "テストプレイ部", "作る人どうしで、", "遊び合う部室。", "スワイプして、遊んで、ひとこと感想。", 76, 42
+    im = Image.new("RGB", (W, H), (246, 241, 231))
     no_og = {g["slug"] for g in json.loads((ROOT / "games.json").read_text()) if g.get("wall_credit")}
     shots = sorted(f for f in (ROOT / "assets/wall").glob("*.webp") if f.stem not in no_og)
+    if lang == "en":
+        # 英語版は、文字の少ない作品・英語の作品を先に並べる
+        first = ["asterfall", "skirmish", "rust-deck", "school-cleanup", "magnet-hunter", "sweep-together"]
+        shots.sort(key=lambda f: (first.index(f.stem) if f.stem in first else 99, f.stem))
     if shots:
         # 右側に、載っている作品の画面を3列でななめに並べる
         col = Image.new("RGBA", (640, 900), (0, 0, 0, 0))
@@ -277,17 +275,57 @@ def make_site_og(out):
         for x in range(160):
             fd.line([(W - 560 + x, 0), (W - 560 + x, H)], fill=int(255 * (1 - x / 160)))
         fd.rectangle([0, 0, W - 560, H], fill=255)
-        bg = Image.new("RGB", (W, H), (246, 241, 231))
-        im = Image.composite(bg, im, fade)
-        d = ImageDraw.Draw(im)
-        d.rectangle([0, 0, 18, H], fill=(200, 64, 31))
-        d.text((70, 165), "テストプレイ部", font=font(FONT_BOLD, 76), fill=ink)
-        d.text((70, 285), "作る人どうしで、", font=f2, fill=ink)
-        d.text((70, 340), "遊び合う部室。", font=f2, fill=ink)
-        d.line([(70, 396), (70 + w2 * 0.5, 390), (70 + w2, 396)], fill=shu, width=5, joint="curve")
-        d.text((70, 450), "スワイプして、遊んで、ひとこと感想。", font=font(FONT_REG, 26), fill=muted)
+        im = Image.composite(Image.new("RGB", (W, H), (246, 241, 231)), im, fade)
+    d = ImageDraw.Draw(im)
+    d.rectangle([0, 0, 18, H], fill=shu)
+    d.text((70, 165), title, font=font(FONT_BOLD, tsz), fill=ink)
+    f2 = font(FONT_BOLD, lsz)
+    d.text((70, 285), l1, font=f2, fill=ink)
+    d.text((70, 340), l2, font=f2, fill=ink)
+    w2 = d.textlength(l1, font=f2)
+    uy = 406 if lang == "en" else 396
+    d.line([(70, uy), (70 + w2 * 0.5, uy - 6), (70 + w2, uy)], fill=shu, width=5, joint="curve")
+    d.text((70, 450), sub, font=font(FONT_REG, 26), fill=muted)
     out.parent.mkdir(parents=True, exist_ok=True)
     im.save(out, optimize=True)
+
+
+def make_en_entry(base):
+    """英語で共有するための入り口：英語のタイトル・説明・画像を持ち、開くと英語表示のページへ移る"""
+    pages = {
+        "en/index.html": ("Testplay Club — indie devs play each other's games",
+                          "A small, new space where indie devs play each other's short browser games and swap quick feedback. Every listed game gets played and reviewed.",
+                          "index.html?lang=en"),
+        "en/creators.html": ("Submit your game — Testplay Club",
+                             "Get real feedback on your game. Indie devs play each other's browser games and leave quick notes, and every listed game gets played by the organizer. First listing is free.",
+                             "creators.html?lang=en"),
+    }
+    for path, (title, desc, dest) in pages.items():
+        url = f"{base}/{path}"
+        to = f"../{dest}"
+        html = f'''<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Testplay Club">
+<meta property="og:title" content="{e(title)}">
+<meta property="og:description" content="{e(desc)}">
+<meta property="og:url" content="{e(url)}">
+<meta property="og:image" content="{e(base)}/og/site_en.png">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{e(title)}">
+<meta name="twitter:description" content="{e(desc)}">
+<meta name="twitter:image" content="{e(base)}/og/site_en.png">
+<link rel="canonical" href="{e(url)}">
+<meta http-equiv="refresh" content="0;url={e(to)}">
+<script>try{{localStorage.setItem("tpb_lang","en")}}catch(e){{}}location.replace("{to}")</script>
+</head><body><p><a href="{e(to)}">Open Testplay Club</a></p></body></html>
+'''
+        (ROOT / path).parent.mkdir(parents=True, exist_ok=True)
+        (ROOT / path).write_text(html)
 
 
 def media_html(g, prefix):
@@ -1125,6 +1163,8 @@ def build():
     (ROOT / "assets/style.css").write_text(CSS.strip() + "\n" + (ROOT / "src/style_v2.css").read_text(encoding="utf-8"), encoding="utf-8")
     WALL = wall_items(games)
     make_site_og(ROOT / "og/site.png")
+    make_site_og(ROOT / "og/site_en.png", "en")
+    make_en_entry(BASE.rstrip("/"))
     checks = sorted({g.get("check") for g in games if g.get("check")})
 
     for g in games:
