@@ -1339,3 +1339,7 @@ X で共有する ⇒ Share on X
 最初の夜を生きのびて、基地を建てる ⇒ Survive the first night and build a base
 WASDで移動、マウスで見回す、Eを長押しで採掘、Tabで持ち物と作成、Bで建築、Mで地図。最初にクリックしてから始まります ⇒ WASD to move, mouse to look, hold E to mine, Tab for inventory & crafting, B to build, M for the map. Click once to start.
 サバイバル・クラフト（3D） ⇒ Survival crafting (3D)
+上司が見ていない間にAIで仕事を進め、見つかる前に画面を切り替える短編ブラウザゲーム（PC・韓国語） ⇒ Use AI to get your work done while the boss isn't looking, and switch screens before you get caught. A short browser game (PC, Korean).
+最初のプレイで、上司が近づく合図に気づきましたか？ ⇒ On your first play, did you notice the signal that the boss was coming?
+Spaceを長押しでAIを使う、Zで画面切り替え（Alt+Tab）、Mで消音。最初に▶を押して始めます ⇒ Hold Space to use AI, Z to switch screens (Alt+Tab), M to mute. Press ▶ to start.
+コメディ・タイミング ⇒ Comedy / timing

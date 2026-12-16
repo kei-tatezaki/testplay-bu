@@ -459,5 +459,27 @@
     "added": "2026-12-12",
     "fb_style": "both",
     "wall": true
+  },
+  {
+    "slug": "sneaky-ai-worker",
+    "title": "사장님 몰래 AI 쓰기 (Sneaky AI Worker)",
+    "author": "DLate_1201",
+    "creator": "",
+    "x": "",
+    "stage": "リリース済み",
+    "check": "チュートリアル",
+    "genre": "コメディ・タイミング",
+    "minutes": "1〜3分",
+    "oneliner": "上司が見ていない間にAIで仕事を進め、見つかる前に画面を切り替える短編ブラウザゲーム（PC・韓国語）",
+    "question": "最初のプレイで、上司が近づく合図に気づきましたか？",
+    "play": "https://dlate-1201.itch.io/boss-ai",
+    "embed": "https://itch.io/embed-upload/21306457?color=333333",
+    "youtube": "",
+    "color": "#1f9e93",
+    "bg": "#12183a",
+    "platform": "pc",
+    "controls": "Spaceを長押しでAIを使う、Zで画面切り替え（Alt+Tab）、Mで消音。最初に▶を押して始めます",
+    "added": "2026-12-17",
+    "fb_style": "both"
   }
 ]
