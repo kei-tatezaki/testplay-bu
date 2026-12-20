@@ -1343,3 +1343,7 @@ WASDで移動、マウスで見回す、Eを長押しで採掘、Tabで持ち物
 最初のプレイで、上司が近づく合図に気づきましたか？ ⇒ On your first play, did you notice the signal that the boss was coming?
 Spaceを長押しでAIを使う、Zで画面切り替え（Alt+Tab）、Mで消音。最初に▶を押して始めます ⇒ Hold Space to use AI, Z to switch screens (Alt+Tab), M to mute. Press ▶ to start.
 コメディ・タイミング ⇒ Comedy / timing
+4×4の盤でキング・ルーク・ナイトを動かし、3つを一列に並べたら勝ち。ボットや人と対戦できる（PC・スマホ／日本語対応） ⇒ Move a king, rook and knight on a 4×4 board and line up all three to win. Play against bots or people (PC & mobile).
+ルールを開かずに、最初の一手を正しく指せましたか？ ⇒ Could you make a legal first move without opening the rules?
+コマをタップ（クリック）して選び、動かせるマスをタップ。3つのコマを隙間なく一列に並べると勝ち ⇒ Tap (click) a piece, then tap a square it can move to. Line up all three pieces with no gaps to win.
+ボードゲーム（アブストラクト） ⇒ Board game (abstract strategy)

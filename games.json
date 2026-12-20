@@ -481,5 +481,27 @@
     "controls": "Spaceを長押しでAIを使う、Zで画面切り替え（Alt+Tab）、Mで消音。最初に▶を押して始めます",
     "added": "2026-12-17",
     "fb_style": "both"
+  },
+  {
+    "slug": "triad",
+    "title": "TRIAD",
+    "author": "TRIAD",
+    "creator": "",
+    "x": "",
+    "stage": "リリース済み",
+    "check": "チュートリアル",
+    "genre": "ボードゲーム（アブストラクト）",
+    "minutes": "1〜3分",
+    "oneliner": "4×4の盤でキング・ルーク・ナイトを動かし、3つを一列に並べたら勝ち。ボットや人と対戦できる（PC・スマホ／日本語対応）",
+    "question": "ルールを開かずに、最初の一手を正しく指せましたか？",
+    "play": "https://triadduel.com/?utm_source=testplay_club&utm_medium=directory",
+    "youtube": "",
+    "color": "#7b5cc4",
+    "bg": "#1d1830",
+    "platform": "both",
+    "open": "page",
+    "controls": "コマをタップ（クリック）して選び、動かせるマスをタップ。3つのコマを隙間なく一列に並べると勝ち",
+    "added": "2026-12-21",
+    "fb_style": "both"
   }
 ]
