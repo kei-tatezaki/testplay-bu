@@ -5,7 +5,7 @@
  *  - Supabase・functions・外のゲームの URL・POST には触らない（respondWith しない）
  *  - バージョンが変わると、古いキャッシュを全部消す
  */
-const VERSION = "c63b29c946";
+const VERSION = "65025280f9";
 const STATIC = "tpb-static-" + VERSION, PAGES = "tpb-pages-" + VERSION;
 const ROOT = new URL("./", self.location).href;
 const OFFLINE = ROOT + "offline.html";

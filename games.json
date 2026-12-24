@@ -503,5 +503,28 @@
     "controls": "コマをタップ（クリック）して選び、動かせるマスをタップ。3つのコマを隙間なく一列に並べると勝ち",
     "added": "2026-12-21",
     "fb_style": "both"
+  },
+  {
+    "slug": "minato-unso",
+    "title": "港街運送フロンティア",
+    "author": "jp_rbx_dev",
+    "creator": "",
+    "x": "https://x.com/jp_rbx_dev",
+    "stage": "リリース済み",
+    "check": "楽しさ",
+    "genre": "シミュレーション（運送・会社経営）",
+    "minutes": "10分以上",
+    "oneliner": "現役の冷蔵運送ドライバーが作る、港町の運送会社シミュレーション。荷物を積んで町を走り、会社を育てる（Roblox／スマホ・PC対応）",
+    "question": "最初の配達を終えたとき、もう1件運びたいと思いましたか？",
+    "play": "https://www.roblox.com/games/92392207978011",
+    "youtube": "",
+    "color": "#2456b8",
+    "bg": "#121a2c",
+    "platform": "both",
+    "open": "page",
+    "controls": "Robloxのページで「プレイ」を押して開く。依頼板で仕事を選び、バースにバックして荷物を積み、信号と制限速度を守って時間までに届ける",
+    "added": "2026-12-25",
+    "fb_style": "both",
+    "wall": true
   }
 ]

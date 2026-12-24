@@ -1347,3 +1347,7 @@ Spaceを長押しでAIを使う、Zで画面切り替え（Alt+Tab）、Mで消�
 ルールを開かずに、最初の一手を正しく指せましたか？ ⇒ Could you make a legal first move without opening the rules?
 コマをタップ（クリック）して選び、動かせるマスをタップ。3つのコマを隙間なく一列に並べると勝ち ⇒ Tap (click) a piece, then tap a square it can move to. Line up all three pieces with no gaps to win.
 ボードゲーム（アブストラクト） ⇒ Board game (abstract strategy)
+現役の冷蔵運送ドライバーが作る、港町の運送会社シミュレーション。荷物を積んで町を走り、会社を育てる（Roblox／スマホ・PC対応） ⇒ A port-town trucking company sim made by a real-life refrigerated truck driver. Load cargo, drive around town and grow your company (Roblox / mobile & PC).
+最初の配達を終えたとき、もう1件運びたいと思いましたか？ ⇒ After your first delivery, did you want to take one more job?
+Robloxのページで「プレイ」を押して開く。依頼板で仕事を選び、バースにバックして荷物を積み、信号と制限速度を守って時間までに届ける ⇒ Press "Play" on the Roblox page. Pick a job from the job board, back into the loading bay to load cargo, then deliver on time while obeying traffic lights and speed limits.
+シミュレーション（運送・会社経営） ⇒ Simulation (trucking / company management)
